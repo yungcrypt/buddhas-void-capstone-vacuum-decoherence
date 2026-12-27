@@ -120,6 +120,60 @@ class TestPaper9Capstone(unittest.TestCase):
         # Direct library check
         self.assertGreater(vds.three_body_lya_transfer(5.0, p_exp=2), 0.9995)
 
+    def test_12_strong_curvature_diamond_shrinkage_sgb_and_bbn(self) -> None:
+        d = json.loads((RESULTS / "03_nonlinear_strong_curvature_qg_backreaction.json").read_text())
+        p1 = d["part1_nonlinear_diamond_and_sgb"]
+        self.assertLess(p1["gray_weyl_fixed_volume_coeff_rel_err"], 1e-6)
+        # Saturn stays in Cassini window, WB stays at 0.45 pc, BH10 sGB > 2000x below LIGO
+        sat = p1["diamond_caustic_and_shrinkage_audit"]["Sun_1Msun_at_Saturn_9p58AU"]
+        wb = p1["diamond_caustic_and_shrinkage_audit"]["Sun_1Msun_at_10kAU_WB"]
+        self.assertGreater(sat["l_eff_pc"], 0.30)
+        self.assertAlmostEqual(wb["l_eff_over_lamD"], 1.0, places=8)
+        sgb = p1["sgb_wald_bh_hair_audit_10Msun"]
+        self.assertTrue(sgb["spontaneous_decoherence_kills_bh_hair"])
+        self.assertGreater(sgb["safety_margin_even_at_macro_scale"], 2000.0)
+        # Self-consistent BH/NS WEC/NEC + BBN safety + honest r=0 singularity verdict
+        p2 = d["part2_self_consistent_bh_ns_backreaction"]
+        for obj in p2["compact_object_backreaction"].values():
+            self.assertTrue(obj["satisfies_WEC_and_NEC"])
+            self.assertLess(obj["delta_b_shadow_over_b_QI"], 1e-20)
+        self.assertFalse(p2["interior_singularity_honest_verdict"]["semiclassical_Renyi2_removes_r0_singularity"])
+        p3 = d["part3_strong_curvature_flrw_early_universe"]
+        self.assertTrue(p3["bbn_T1MeV"]["passes_BBN_cleanly"])
+        self.assertLess(p3["bbn_T1MeV"]["delta_N_eff_upper_bound"], 1e-30)
+
+    def test_13_swampland_wgc_and_exact_seesaw_identity(self) -> None:
+        d = json.loads((RESULTS / "03_nonlinear_strong_curvature_qg_backreaction.json").read_text())
+        p4 = d["part4_swampland_wgc_audit"]
+        self.assertLess(p4["exact_seesaw_identity"]["rel_err"], 1e-14)
+        self.assertTrue(p4["electric_wgc"]["passes_electric_WGC"])
+        self.assertTrue(p4["magnetic_wgc_swampland_catch"]["fundamental_single_U1_in_swampland"])
+        self.assertEqual(p4["magnetic_wgc_swampland_catch"]["clockwork_sites_q3_g0p1_to_rescue"], 82)
+        for sp in p4["species_scale_audit"].values():
+            self.assertTrue(sp["above_LHC_14TeV"])
+        # Direct library check
+        wgc = vds.bps_wgc_swampland_audit()
+        self.assertLess(wgc["seesaw_rel_err"], 1e-14)
+        self.assertTrue(wgc["fundamental_single_U1_in_swampland"])
+
+    def test_14_regular_bh_remnant_and_dynamical_qnm_ringdown(self) -> None:
+        d = json.loads((RESULTS / "04_uv_regular_bh_and_dynamical_qnm_ringdown.json").read_text())
+        p2a = d["part2a_uv_regular_bh_interior"]
+        self.assertTrue(p2a["singularity_removed_with_deSitter_core"])
+        self.assertAlmostEqual(p2a["core_Kretschmann_num_at_1e-5"], 24.0, places=4)
+        self.assertAlmostEqual(p2a["remnant_mass_over_M_Planck"], 0.8976, delta=0.005)
+        self.assertTrue(p2a["inner_horizon_mass_inflation_audit"]["suffers_inner_horizon_mass_inflation_when_nonextremal"])
+        p2b = d["part2b_dynamical_bh_qnm_ringdown"]
+        self.assertTrue(p2b["gr_benchmark_l2_qnm"]["passes_0p5pct_benchmark"])
+        self.assertLess(p2b["gr_benchmark_l2_qnm"]["rel_err_omega_R"], 0.001)
+        self.assertLess(p2b["gr_benchmark_l2_qnm"]["rel_err_omega_I"], 0.001)
+        self.assertAlmostEqual(p2b["regular_core_qnm_shift_10Msun"]["quadratic_scaling_ratio_expected_4"], 4.0, delta=0.05)
+        self.assertTrue(p2b["observational_margins_vs_LIGO_ET_LISA"]["passes_LIGO_ET_LISA_cleanly"])
+        self.assertLess(p2b["observational_margins_vs_LIGO_ET_LISA"]["total_predicted_BH10_delta_f_over_f"], 1e-10)
+        # Direct library check
+        rem = vds.hayward_entanglement_remnant_scales(1.5)
+        self.assertAlmostEqual(rem["remnant_mass_over_M_Planck"], 0.8976, delta=0.005)
+
 
 if __name__ == "__main__":
     unittest.main()

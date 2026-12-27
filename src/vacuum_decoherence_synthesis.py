@@ -278,3 +278,60 @@ def three_body_lya_transfer(
         return d
 
     return (_grow(p_exp) / _grow(None)) ** 2
+
+
+def raychaudhuri_diamond_radius(
+    M_msun: float,
+    r_m: float,
+    lam_d_pc: float = 0.45,
+) -> dict:
+    """Dynamical Raychaudhuri-limited causal-diamond radius:
+      l_eff^{-2} = lambda_D^{-2} + sqrt(K_4D),   K_4D = 12 R_S^2 / r^6,
+    avoiding null caustics inside r_break = (sqrt(12) R_S lambda_D^2)^{1/3}."""
+    m_sun = 1.98847e30
+    lam_d_m = lam_d_pc * PC_M
+    R_S = 2.0 * G_SI * (M_msun * m_sun) / (C_SI**2)
+    K_4d = 12.0 * (R_S**2) / (r_m**6)
+    L_curv_m = K_4d ** (-0.25)
+    l_eff_m = 1.0 / math.sqrt((1.0 / (lam_d_m**2)) + (1.0 / (L_curv_m**2)))
+    r_break_m = (math.sqrt(12.0) * R_S * (lam_d_m**2)) ** (1.0 / 3.0)
+    return {
+        "r_break_pc": r_break_m / PC_M,
+        "L_curv_pc": L_curv_m / PC_M,
+        "l_eff_pc": l_eff_m / PC_M,
+        "l_eff_over_lamD": l_eff_m / lam_d_m,
+    }
+
+
+def bps_wgc_swampland_audit(lam_d_pc: float = 0.45, x0: float = 5.596946211704709e-6) -> dict:
+    """Audit the BPS Abelian-Higgs UV completion against the Electric and Magnetic
+    Weak Gravity Conjectures and verify the exact seesaw identity
+    v / M_P = sqrt(8) * (a_0 / (c H_0)) * (lambda_D / R_H)."""
+    bps = bps_abelian_higgs_scales(lam_d_pc, x0)
+    m_p_red_ev = (math.sqrt(HBAR_SI * C_SI / (8.0 * math.pi * G_SI)) * (C_SI**2)) / EV_J
+    r_h_m = C_SI / H0_SI
+    v_ev = bps["v_VEV_GeV"] * 1e9
+    g_h = bps["g_H"]
+    seesaw_exact = math.sqrt(8.0) * (A0_SI / (C_SI * H0_SI)) * ((lam_d_pc * PC_M) / r_h_m)
+    return {
+        "v_over_MP": v_ev / m_p_red_ev,
+        "seesaw_exact": seesaw_exact,
+        "seesaw_rel_err": abs(v_ev / m_p_red_ev - seesaw_exact) / seesaw_exact,
+        "electric_wgc_ratio": bps["m0_unit_charge_eV"] / (math.sqrt(2.0) * g_h * m_p_red_ev),
+        "Lambda_mag_eV": g_h * m_p_red_ev,
+        "fundamental_single_U1_in_swampland": bool(g_h * m_p_red_ev < LAMBDA_W_EV),
+    }
+
+
+def hayward_entanglement_remnant_scales(c_log: float = 1.5) -> dict:
+    """Exact Hayward-entanglement regular BH de Sitter core and extremal zero-temperature
+    remnant scales locked to l_UV = sqrt(c_log / pi) * l_P."""
+    l_uv_over_lP = math.sqrt(c_log / math.pi)
+    rs_crit_over_lUV = 1.5 * math.sqrt(3.0)
+    return {
+        "c_log": c_log,
+        "l_UV_over_l_Planck": l_uv_over_lP,
+        "core_Kretschmann_lUV4": 24.0,
+        "remnant_RS_over_lUV": rs_crit_over_lUV,
+        "remnant_mass_over_M_Planck": 0.5 * rs_crit_over_lUV * l_uv_over_lP,
+    }

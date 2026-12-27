@@ -1,0 +1,243 @@
+{
+  "part1_nonlinear_diamond_and_sgb": {
+    "gray_weyl_fixed_volume_coeff_exact": 0.0007495590828924162,
+    "gray_weyl_fixed_volume_coeff_rel_err": 5.225752424766529e-08,
+    "diamond_caustic_and_shrinkage_audit": {
+      "Sun_1Msun_at_1AU": {
+        "R_S_km": 2.9533393820668783,
+        "r_break_AU": 8.38335686742763,
+        "r_break_pc": 4.064366102952497e-05,
+        "L_curv_pc": 0.01853896920362494,
+        "l_eff_pc": 0.01852325655765606,
+        "l_eff_over_lamD": 0.0411627923503468,
+        "l_eff_over_Lcurv": 0.9991524530950832,
+        "f_coh_purity": 0.9999968896283802,
+        "rigid_lamD_hits_caustic": true
+      },
+      "Sun_1Msun_at_Saturn_9p58AU": {
+        "R_S_km": 2.9533393820668783,
+        "r_break_AU": 8.38335686742763,
+        "r_break_pc": 4.064366102952497e-05,
+        "L_curv_pc": 0.5497102647481672,
+        "l_eff_pc": 0.3482071796273142,
+        "l_eff_over_lamD": 0.7737937325051426,
+        "l_eff_over_Lcurv": 0.6334376524455743,
+        "f_coh_purity": 0.9999999661091392,
+        "rigid_lamD_hits_caustic": false
+      },
+      "Sun_1Msun_at_10kAU_WB": {
+        "R_S_km": 2.9533393820668783,
+        "r_break_AU": 8.38335686742763,
+        "r_break_pc": 4.064366102952497e-05,
+        "L_curv_pc": 18538.96920362494,
+        "l_eff_pc": 0.4499999998674327,
+        "l_eff_over_lamD": 0.9999999997054061,
+        "l_eff_over_Lcurv": 2.4273194206474215e-05,
+        "f_coh_purity": 0.9999999999999689,
+        "rigid_lamD_hits_caustic": false
+      },
+      "NS_1p4Msun_surface": {
+        "R_S_km": 4.134675134893629,
+        "r_break_AU": 9.378368625113428,
+        "r_break_pc": 4.546761415943419e-05,
+        "L_curv_pc": 3.559633753075584e-13,
+        "l_eff_pc": 3.5596337530755847e-13,
+        "l_eff_over_lamD": 7.910297229056856e-13,
+        "l_eff_over_Lcurv": 1.0000000000000002,
+        "f_coh_purity": 1.0554604515066077e-09,
+        "rigid_lamD_hits_caustic": true
+      },
+      "BH_10Msun_horizon": {
+        "R_S_km": 29.533393820668785,
+        "r_break_AU": 18.06139485410311,
+        "r_break_pc": 8.756411325190559e-05,
+        "L_curv_pc": 5.142419476155282e-13,
+        "l_eff_pc": 5.142419476155282e-13,
+        "l_eff_over_lamD": 1.1427598835900629e-12,
+        "l_eff_over_Lcurv": 1.0,
+        "f_coh_purity": 1.253032275711619e-10,
+        "rigid_lamD_hits_caustic": true
+      },
+      "SgrA_4p3e6Msun_horizon": {
+        "R_S_km": 12699359.342887577,
+        "r_break_AU": 1363.2456033485525,
+        "r_break_pc": 0.006609201192158022,
+        "L_curv_pc": 2.2112403747467715e-07,
+        "l_eff_pc": 2.2112403747465044e-07,
+        "l_eff_over_lamD": 4.913867499436676e-07,
+        "l_eff_over_Lcurv": 0.9999999999998792,
+        "f_coh_purity": 1.253032275711619e-10,
+        "rigid_lamD_hits_caustic": true
+      },
+      "M87_6p5e9Msun_horizon": {
+        "R_S_km": 19196705983.434708,
+        "r_break_AU": 15645.486519627053,
+        "r_break_pc": 0.07585145912330014,
+        "L_curv_pc": 0.0003342572659500933,
+        "l_eff_pc": 0.00033425717373810915,
+        "l_eff_over_lamD": 0.0007427937194180204,
+        "l_eff_over_Lcurv": 0.9999997241287071,
+        "f_coh_purity": 1.253032275711619e-10,
+        "rigid_lamD_hits_caustic": true
+      },
+      "OpenCluster_500Msun_5pc": {
+        "R_S_km": 1476.6696910334392,
+        "r_break_AU": 66.53874755189723,
+        "r_break_pc": 0.0003225889513705343,
+        "L_curv_pc": 868346.9578212071,
+        "l_eff_pc": 0.44999999999993956,
+        "l_eff_over_lamD": 0.9999999999998658,
+        "l_eff_over_Lcurv": 5.182260338989921e-07,
+        "f_coh_purity": 0.999999999999269,
+        "rigid_lamD_hits_caustic": false
+      },
+      "Spiral_5e10Msun_10kpc": {
+        "R_S_km": 147666969103.3439,
+        "r_break_AU": 30884.550763946576,
+        "r_break_pc": 0.14973252745283272,
+        "L_curv_pc": 7766731.302973448,
+        "l_eff_pc": 0.4499999999999993,
+        "l_eff_over_lamD": 0.9999999999999984,
+        "l_eff_over_Lcurv": 5.793943197542052e-08,
+        "f_coh_purity": 0.998175640842417,
+        "rigid_lamD_hits_caustic": false
+      }
+    },
+    "sgb_wald_bh_hair_audit_10Msun": {
+      "R_S_km": 29.533393820668785,
+      "L_curv_horizon_km": 15.867848492196936,
+      "f_coh_horizon": 1.253032275711619e-10,
+      "sqrt_alpha_eff_planck_m": 1.80921848655177e-40,
+      "sqrt_alpha_eff_worstcase_macro_m": 0.1776229890014835,
+      "ligo_gw230529_bound_m": 400.0,
+      "safety_margin_even_at_macro_scale": 2251.960752651557,
+      "dimensionless_scalarization_zeta": 3.617192608426963e-11,
+      "spontaneous_decoherence_kills_bh_hair": true
+    }
+  },
+  "part2_self_consistent_bh_ns_backreaction": {
+    "compact_object_backreaction": {
+      "BH_10Msun": {
+        "R_S_km": 29.533393820668785,
+        "rho_QI_at_rmin_J_m3": 2.0431426620008694e-10,
+        "dm_QI_inside_photon_sphere_over_M": 2.875678770327919e-44,
+        "dm_QI_inside_1000RS_over_M": 5.52073254906118e-36,
+        "delta_b_shadow_over_b_QI": 2.871573654499969e-44,
+        "delta_f_ISCO_over_f_QI": 2.9896952682563524e-43,
+        "delta_RH_over_RS_log_QG_lP2": 2.9949740403361766e-79,
+        "NEC_radial_rho_plus_Pr": 0.0,
+        "NEC_tangential_rho_plus_Pt_over_epsW": 0.9999999998746942,
+        "satisfies_WEC_and_NEC": true
+      },
+      "SgrA_4p3e6Msun": {
+        "R_S_km": 12699359.342887577,
+        "rho_QI_at_rmin_J_m3": 2.0431426620008694e-10,
+        "dm_QI_inside_photon_sphere_over_M": 5.317130046336303e-33,
+        "dm_QI_inside_1000RS_over_M": 1.0207834483214108e-24,
+        "delta_b_shadow_over_b_QI": 5.309539687170437e-33,
+        "delta_f_ISCO_over_f_QI": 5.527946551005983e-32,
+        "delta_RH_over_RS_log_QG_lP2": 1.6197804436647794e-90,
+        "NEC_radial_rho_plus_Pr": 0.0,
+        "NEC_tangential_rho_plus_Pt_over_epsW": 0.9999999998746942,
+        "satisfies_WEC_and_NEC": true
+      },
+      "M87_6p5e9Msun": {
+        "R_S_km": 19196705983.434708,
+        "rho_QI_at_rmin_J_m3": 2.0431426620008694e-10,
+        "dm_QI_inside_photon_sphere_over_M": 1.2149742804635375e-26,
+        "dm_QI_inside_1000RS_over_M": 2.3325095019783458e-18,
+        "delta_b_shadow_over_b_QI": 1.2132398690262349e-26,
+        "delta_f_ISCO_over_f_QI": 1.2631462508383023e-25,
+        "delta_RH_over_RS_log_QG_lP2": 7.088695953458409e-97,
+        "NEC_radial_rho_plus_Pr": 0.0,
+        "NEC_tangential_rho_plus_Pt_over_epsW": 0.9999999998746942,
+        "satisfies_WEC_and_NEC": true
+      },
+      "NS_1p4Msun_12km": {
+        "R_S_km": 4.134675134893629,
+        "rho_QI_at_rmin_J_m3": 1.860208244474318e-10,
+        "dm_QI_inside_photon_sphere_over_M": 0.0,
+        "dm_QI_inside_1000RS_over_M": 2.116193831701269e-36,
+        "delta_b_shadow_over_b_QI": 0.0,
+        "delta_f_ISCO_over_f_QI": 5.559716935881506e-46,
+        "delta_RH_over_RS_log_QG_lP2": 1.5280479797633555e-77,
+        "NEC_radial_rho_plus_Pr": 0.0,
+        "NEC_tangential_rho_plus_Pt_over_epsW": 0.9999999989445395,
+        "satisfies_WEC_and_NEC": true
+      }
+    },
+    "interior_singularity_honest_verdict": {
+      "total_interior_Renyi2_mass_10Msun_over_M": 1.2681941969654514e-44,
+      "rho_QI_at_r_eq_lP_over_rho_Planck": 3.791240164498442e-123,
+      "semiclassical_Renyi2_removes_r0_singularity": false,
+      "reason": "Because F_QI(p*; x) = eps_W[1 + ln(1+(x/x_0)^2)] grows only logarithmically as r -> 0, its total enclosed mass inside a 10 M_sun BH is ~10^-36 M and its energy density at r = l_P is ~10^-123 rho_Planck. Thus the semiclassical Renyi-2 purity law preserves GR horizons cleanly (zero exotic hair, NEC/WEC satisfied) but DOES NOT by itself remove the classical r = 0 singularity; singularity resolution requires UV Planck-scale limiting curvature (l_eff -> l_P)."
+    }
+  },
+  "part3_strong_curvature_flrw_early_universe": {
+    "bbn_T1MeV": {
+      "rho_QI_max_J_m3": 2.1621513400037021e-10,
+      "rho_rad_bbn_J_m3": 7.374590993386231e+25,
+      "delta_N_eff_upper_bound": 1.8010201263760138e-35,
+      "planck_bbn_bound_delta_Neff": 0.3,
+      "passes_BBN_cleanly": true
+    },
+    "recombination_z1100": {
+      "rho_QI_over_rho_m": 6.706220032258679e-10,
+      "passes_recombination_cleanly": true
+    },
+    "log_entanglement_modified_friedmann": {
+      "c_log_0.5": {
+        "rho_max_over_rho_Planck": 0.375,
+        "H_max_over_H_Planck": 2.5066282746310002,
+        "nonlinear_correction_at_BBN": 1.0611807598187659e-88,
+        "nature_of_extremum": "Finite limiting-curvature (de Sitter-like) branch point H_max = sqrt(pi/c_log) M_P (dH/drho diverges -> signals breakdown of semiclassical horizon thermodynamics and onset of full UV quantum gravity)"
+      },
+      "c_log_1.5": {
+        "rho_max_over_rho_Planck": 0.12499999999999999,
+        "H_max_over_H_Planck": 1.4472025091165353,
+        "nonlinear_correction_at_BBN": 3.1835422794562973e-88,
+        "nature_of_extremum": "Finite limiting-curvature (de Sitter-like) branch point H_max = sqrt(pi/c_log) M_P (dH/drho diverges -> signals breakdown of semiclassical horizon thermodynamics and onset of full UV quantum gravity)"
+      }
+    }
+  },
+  "part4_swampland_wgc_audit": {
+    "exact_seesaw_identity": {
+      "formula": "v / M_P = sqrt(8) * (a_0 / (c H_0)) * (lam_D / R_H)",
+      "v_over_MP_num": 5.243821413377626e-11,
+      "v_over_MP_exact": 5.243821413377625e-11,
+      "rel_err": 2.464747757840987e-16
+    },
+    "electric_wgc": {
+      "m0_unit_eV": 2.5390559897027006e-18,
+      "sqrt2_gH_MP_eV": 3.8325737097550073e-13,
+      "ratio_m0_over_bound": 6.624937136212331e-06,
+      "passes_electric_WGC": true
+    },
+    "magnetic_wgc_swampland_catch": {
+      "g_H": 1.1128044815457485e-40,
+      "Lambda_mag_gH_MP_eV": 2.7100388595650484e-13,
+      "Lambda_W_eV": 0.0008010165352686903,
+      "v_VEV_eV": 1.2770401304578549e+17,
+      "fundamental_single_U1_in_swampland": true,
+      "clockwork_sites_q3_g0p1_to_rescue": 82,
+      "verdict": "SHARP SWAMPLAND DIAGNOSIS: While unit-charge Wind satisfies the Electric WGC by 1.5e5x, a literal fundamental single-site U(1) with g_H = 1.11e-40 violates the Magnetic WGC (Lambda_mag = 2.71e-13 eV << Lambda_W = 0.801 meV << v = 1.28e8 GeV). This proves that V_mu CANNOT be a fundamental elementary U(1) gauge boson: it must be either (A) an EMERGENT collective/hydrodynamic mode of the vacuum density matrix rho_vac (no fundamental Dirac monopoles, reinforcing the Vasubandhu non-substantialism postulate!), or (B) generated by an N = 82 site clockwork chain with O(0.1) fundamental gauge couplings (Lambda_mag ~ 2.4e17 GeV >> v)."
+    },
+    "species_scale_audit": {
+      "SPARC_Spiral": {
+        "N_eff_streams": 1.0114921221722064,
+        "Lambda_species_GeV": 2.421449409813273e+18,
+        "above_LHC_14TeV": true
+      },
+      "CLASH_Cluster": {
+        "N_eff_streams": 205.30439417255678,
+        "Lambda_species_GeV": 1.6996422954593917e+17,
+        "above_LHC_14TeV": true
+      },
+      "BH_Horizon_x0p5": {
+        "N_eff_streams": 7980640398.365497,
+        "Lambda_species_GeV": 27260748818329.203,
+        "above_LHC_14TeV": true
+      }
+    }
+  }
+}

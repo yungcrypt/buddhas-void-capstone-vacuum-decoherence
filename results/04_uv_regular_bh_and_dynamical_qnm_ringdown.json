@@ -1,0 +1,66 @@
+{
+  "part2a_uv_regular_bh_interior": {
+    "c_log": 1.5,
+    "l_UV_over_l_Planck": 0.690988298942671,
+    "core_Kretschmann_lUV4_exact": 24.0,
+    "core_Kretschmann_num_at_1e-5": 24.000000661922993,
+    "max_Kretschmann_everywhere_RS100": 24.000000040196475,
+    "singularity_removed_with_deSitter_core": true,
+    "remnant_RS_over_lUV": 2.598076211353316,
+    "remnant_radius_over_lUV": 1.7320508075688772,
+    "remnant_mass_over_M_Planck": 0.8976201309032236,
+    "remnant_T_H_at_critical": 7.494464734390494e-05,
+    "peak_T_H_over_T_Planck": 0.025591164657598076,
+    "mass_at_peak_T_H_over_M_rem": 1.3040331440462514,
+    "macro_10Msun_horizon_shift_delta_rplus_over_RS": 1.429994768854224e-79,
+    "inner_horizon_mass_inflation_audit": {
+      "kappa_minus_times_lUV_at_RS1000": 0.9979996244991773,
+      "kappa_minus_times_lUV_at_extremal_remnant": 0.00047191750647557993,
+      "mass_inflation_timescale_s": 3.7252882113596555e-44,
+      "suffers_inner_horizon_mass_inflation_when_nonextremal": true,
+      "honest_verdict": "The Hayward-entanglement regular interior resolves the classical r = 0 curvature singularity into a smooth de Sitter core (K(0) = 24 / l_UV^4, matching the FLRW ceiling H_max^2 = l_UV^-2) and cures the Hawking T_H -> inf blowup via a zero-temperature extremal remnant M_rem = 0.898 M_P. HOWEVER, non-extremal regular BHs retain a nonzero inner Cauchy-horizon surface gravity kappa_- -> 1 / l_UV (tau_infl ~ 3.7e-44 s), triggering classical Poisson-Israel / Carballo-Rubio inner-horizon mass inflation; stabilizing the interior requires either an extremal remnant (kappa_- = 0) or non-perturbative dynamical quantum-gravity evolution across the Cauchy horizon."
+    }
+  },
+  "part2b_dynamical_bh_qnm_ringdown": {
+    "gr_benchmark_l2_qnm": {
+      "leaver_1985_exact_M_omega_R": 0.37367168,
+      "leaver_1985_exact_M_omega_I": 0.08896232,
+      "td_1d_M_omega_R": 0.37339383708177853,
+      "td_1d_M_omega_I": 0.0890327444517674,
+      "rel_err_omega_R": 0.0007435482352354651,
+      "rel_err_omega_I": 0.0007916211241725795,
+      "ringdown_fit_rel_rms": 0.0007541646546441587,
+      "passes_0p5pct_benchmark": true
+    },
+    "purity_sgb_qnm_shift_10Msun": {
+      "susceptibility_d_lnwR_dzeta": 0.2945351984545805,
+      "susceptibility_d_lnwI_dzeta": 0.018982632991458366,
+      "linearity_check_1e3_vs_2e3": 0.00012942389376992017,
+      "zeta_phys_worstcase_macro": 3.617192608426963e-11,
+      "delta_f_QNM_over_f": 1.0653905427714771e-11,
+      "delta_tau_QNM_over_tau": 6.866383974518501e-13
+    },
+    "aether_ppn_qnm_shift_10Msun": {
+      "c14_phys": 5e-10,
+      "susceptibility_d_lnwR_dc14": -0.0021928791088535776,
+      "susceptibility_d_lnwI_dc14": 0.016848590481027246,
+      "delta_f_QNM_over_f": 1.096439554426789e-12,
+      "delta_tau_QNM_over_tau": 8.424295240513624e-12
+    },
+    "regular_core_qnm_shift_10Msun": {
+      "df_at_eps_0p05": 0.0009161010517493801,
+      "df_at_eps_0p10": 0.003682154171297549,
+      "quadratic_scaling_ratio_expected_4": 4.019375552801881,
+      "susceptibility_d_lnwR_deps2": 0.36644042069975197,
+      "delta_f_QNM_over_f_Planck": 5.240078846973864e-80,
+      "delta_tau_QNM_over_tau_Planck": 1.6276955584627426e-79
+    },
+    "observational_margins_vs_LIGO_ET_LISA": {
+      "LIGO_O4_precision": 0.01,
+      "Einstein_Telescope_precision": 0.001,
+      "LISA_precision": 0.0001,
+      "total_predicted_BH10_delta_f_over_f": 1.175034498214156e-11,
+      "passes_LIGO_ET_LISA_cleanly": true
+    }
+  }
+}
