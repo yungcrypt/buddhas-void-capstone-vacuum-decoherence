@@ -1,0 +1,127 @@
+{
+  "part1_exact_paper8_aether_bh": {
+    "paper8_aether_params": {
+      "c1": 0.1,
+      "c3": -0.1,
+      "c13": 0.0,
+      "c14": 5e-10,
+      "c2": 0.05
+    },
+    "c_GW_over_c": 1.0,
+    "spin0_sound_speed_cS_over_c": 9644.856442202634,
+    "universal_horizon_rUH_over_RS": 0.7499750000000001,
+    "spin0_sound_horizon_rs0_over_RS": 0.750031745166797,
+    "W_algebraic_factorization_max_err": 5.551115123125783e-16,
+    "W_minimum_at_rUH": 2.222419859254643e-09,
+    "T_UH_over_T_Hawking_GR": 1.0886621079665004,
+    "T_UH_exact_formula_ratio": 1.0886621079036347,
+    "T_UH_rel_err": 5.7745844352607346e-11,
+    "O_c14_metric_shift_at_RS": -1.0416666666666668e-11,
+    "replaces_imported_hayward_ansatz": true
+  },
+  "part2_host_halo_smbh_spike_emri_dichotomy": {
+    "host_halo_emri_spike_dichotomy": {
+      "Dwarf_IMBH_1e4Msun_EMRI": {
+        "host_type": "Spiral_or_Dwarf_Wind_Expelled",
+        "M_bh_Msun": 10000.0,
+        "M_host_Msun": 10000000000.0,
+        "v_esc_host_kms": 150.4932404373211,
+        "r_spike_pc": 1.7252215243697038,
+        "rho_spike_10RS_over_rho_max": 7.257769872270134e+23,
+        "wind_barrier_force_over_BH_grav_at_10RS": 1.882674160940234e-99,
+        "M_spike_inside_1400RS_Msun_LCDM": 0.14894544437996385,
+        "M_spike_inside_1400RS_Msun_CoArising": 0.0,
+        "LISA_1yr_dephasing_rad_LCDM": 4046.1217253442155,
+        "LISA_1yr_dephasing_rad_CoArising": 0.0,
+        "LISA_1yr_dephasing_rad_PureMOND": 0.0,
+        "detectable_by_LISA_LCDM": true,
+        "detectable_by_LISA_CoArising": false
+      },
+      "Spiral_SMBH_1e5Msun_EMRI": {
+        "host_type": "Spiral_or_Dwarf_Wind_Expelled",
+        "M_bh_Msun": 100000.0,
+        "M_host_Msun": 1000000000000.0,
+        "v_esc_host_kms": 637.6656710377355,
+        "r_spike_pc": 2.893622624357781,
+        "rho_spike_10RS_over_rho_max": 2.386374014208198e+22,
+        "wind_barrier_force_over_BH_grav_at_10RS": 1.6107713314206387e-93,
+        "M_spike_inside_1400RS_Msun_LCDM": 4.89736577844761,
+        "M_spike_inside_1400RS_Msun_CoArising": 0.0,
+        "LISA_1yr_dephasing_rad_LCDM": 2625.4948531100526,
+        "LISA_1yr_dephasing_rad_CoArising": 0.0,
+        "LISA_1yr_dephasing_rad_PureMOND": 0.0,
+        "detectable_by_LISA_LCDM": true,
+        "detectable_by_LISA_CoArising": false
+      },
+      "MilkyWay_SgrA_4p3e6Msun": {
+        "host_type": "Spiral_or_Dwarf_Wind_Expelled",
+        "M_bh_Msun": 4300000.0,
+        "M_host_Msun": 1000000000000.0,
+        "v_esc_host_kms": 637.6656710377355,
+        "r_spike_pc": 18.974752471755572,
+        "rho_spike_10RS_over_rho_max": 4.521589017162941e+19,
+        "wind_barrier_force_over_BH_grav_at_10RS": 1.2497512945171895e-82,
+        "M_spike_inside_1400RS_Msun_LCDM": 737.7691360763599,
+        "M_spike_inside_1400RS_Msun_CoArising": 0.0,
+        "LISA_1yr_dephasing_rad_LCDM": 0.01873789192904951,
+        "LISA_1yr_dephasing_rad_CoArising": 0.0,
+        "LISA_1yr_dephasing_rad_PureMOND": 0.0,
+        "detectable_by_LISA_LCDM": false,
+        "detectable_by_LISA_CoArising": false
+      },
+      "ClusterBCG_1e5Msun_EMRI": {
+        "host_type": "Cluster_BCG_Wind_Condensed",
+        "M_bh_Msun": 100000.0,
+        "M_host_Msun": 300000000000000.0,
+        "v_esc_host_kms": 2863.5606047599977,
+        "r_spike_pc": 1.9178411012373857,
+        "rho_spike_10RS_over_rho_max": 3.139241239735877e+22,
+        "wind_barrier_force_over_BH_grav_at_10RS": 5.378846768898109e-94,
+        "M_spike_inside_1400RS_Msun_LCDM": 6.442415365839057,
+        "M_spike_inside_1400RS_Msun_CoArising": 6.120294597547104,
+        "LISA_1yr_dephasing_rad_LCDM": 3466.827112878673,
+        "LISA_1yr_dephasing_rad_CoArising": 3290.890203995863,
+        "LISA_1yr_dephasing_rad_PureMOND": 0.0,
+        "detectable_by_LISA_LCDM": true,
+        "detectable_by_LISA_CoArising": true
+      },
+      "ClusterBCG_1e6Msun_EMRI": {
+        "host_type": "Cluster_BCG_Wind_Condensed",
+        "M_bh_Msun": 1000000.0,
+        "M_host_Msun": 300000000000000.0,
+        "v_esc_host_kms": 2863.5606047599977,
+        "r_spike_pc": 6.064746070195708,
+        "rho_spike_10RS_over_rho_max": 6.76329022726567e+20,
+        "wind_barrier_force_over_BH_grav_at_10RS": 2.496639510023165e-87,
+        "M_spike_inside_1400RS_Msun_LCDM": 138.79763151758115,
+        "M_spike_inside_1400RS_Msun_CoArising": 131.85774994170208,
+        "LISA_1yr_dephasing_rad_LCDM": 1.239068553171819,
+        "LISA_1yr_dephasing_rad_CoArising": 1.1771149029955268,
+        "LISA_1yr_dephasing_rad_PureMOND": 0.0,
+        "detectable_by_LISA_LCDM": true,
+        "detectable_by_LISA_CoArising": true
+      },
+      "Virgo_M87_6p5e9Msun": {
+        "host_type": "Cluster_BCG_Wind_Condensed",
+        "M_bh_Msun": 6500000000.0,
+        "M_host_Msun": 400000000000000.0,
+        "v_esc_host_kms": 2971.5043018450083,
+        "r_spike_pc": 500.9967027682444,
+        "rho_spike_10RS_over_rho_max": 293940019207878.0,
+        "wind_barrier_force_over_BH_grav_at_10RS": 6.997663644836619e-62,
+        "M_spike_inside_1400RS_Msun_LCDM": 16566196.905659733,
+        "M_spike_inside_1400RS_Msun_CoArising": 15737887.060376747,
+        "LISA_1yr_dephasing_rad_LCDM": 1.639045158263741e-06,
+        "LISA_1yr_dephasing_rad_CoArising": 1.5570928484365254e-06,
+        "LISA_1yr_dephasing_rad_PureMOND": 0.0,
+        "detectable_by_LISA_LCDM": false,
+        "detectable_by_LISA_CoArising": false
+      }
+    },
+    "three_way_experimental_split": {
+      "LCDM": "Gondolo-Silk spikes & LISA EMRI dephasing (>10^2-10^4 rad) in BOTH spiral/dwarf AND cluster BCG hosts",
+      "Pure_MOND": "ZERO dark-matter spikes & ZERO EMRI dephasing in BOTH spiral/dwarf AND cluster hosts",
+      "Co_Arising_Vacuum_Decoherence": "ZERO dark-matter spike & ZERO EMRI dephasing in spiral/dwarf hosts (Sgr A*, dwarf IMBHs, M_host < 5e13 M_sun), transitioning sharply to FULL Gondolo-Silk Wind spikes & detectable LISA EMRI dephasing in massive cluster BCGs (M_host >= 1e14 M_sun) \u2014 ZERO new parameters!"
+    }
+  }
+}

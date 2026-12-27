@@ -1,0 +1,139 @@
+{
+  "part1_exact_fock_lindblad_derivation": {
+    "initial_condition_independence_at_x0": {
+      "Vacuum_0": {
+        "purity_ss": 0.5000000764732055,
+        "exact_f_coh_at_x0": 0.5,
+        "rel_err": 1.5294641109164786e-07,
+        "S_vN": 0.9547710844134252,
+        "S_renyi2": 0.693147027613546,
+        "quantum_entropy_excess_SvN_minus_S2": 0.2616240567998792
+      },
+      "Coherent_alpha1p5": {
+        "purity_ss": 0.4999997323439213,
+        "exact_f_coh_at_x0": 0.5,
+        "rel_err": 5.353121573792308e-07,
+        "S_vN": 0.9547718405427295,
+        "S_renyi2": 0.693147715872246,
+        "quantum_entropy_excess_SvN_minus_S2": 0.26162412467048346
+      },
+      "Fock_3": {
+        "purity_ss": 0.4999996176342035,
+        "exact_f_coh_at_x0": 0.5,
+        "rel_err": 7.647315930503495e-07,
+        "S_vN": 0.9547720925856914,
+        "S_renyi2": 0.6931479452918308,
+        "quantum_entropy_excess_SvN_minus_S2": 0.26162414729386063
+      }
+    },
+    "full_density_matrix_superposition_check": {
+      "initial_purity": 1.0,
+      "final_purity_at_x0": 0.5000026471935809,
+      "exact_target": 0.5,
+      "rel_err": 5.294387161791647e-06,
+      "final_off_diagonal_coherence_norm": 0.0008751959476851893
+    },
+    "environment_scan_purity_and_SvN_vs_S2": [
+      {
+        "x_over_x0": 0.1,
+        "n_bar_tidal": 0.005000000000000001,
+        "purity_lindblad": 0.9900990110041444,
+        "purity_co_arising_exact": 0.9900990099009901,
+        "purity_rel_err": 1.1141858891061674e-09,
+        "S_vN_exact": 0.03150406605133435,
+        "S_renyi2_exact": 0.009950330853168092,
+        "SvN_minus_S2_gap_nats": 0.02155373519816626
+      },
+      {
+        "x_over_x0": 0.5,
+        "n_bar_tidal": 0.125,
+        "purity_lindblad": 0.8000000180052407,
+        "purity_co_arising_exact": 0.8,
+        "purity_rel_err": 2.2506550789724855e-08,
+        "S_vN_exact": 0.3924361078234109,
+        "S_renyi2_exact": 0.22314355131420976,
+        "SvN_minus_S2_gap_nats": 0.1692925565092011
+      },
+      {
+        "x_over_x0": 1.0,
+        "n_bar_tidal": 0.5,
+        "purity_lindblad": 0.5000000281331952,
+        "purity_co_arising_exact": 0.5,
+        "purity_rel_err": 5.626639043576631e-08,
+        "S_vN_exact": 0.9547712524422192,
+        "S_renyi2_exact": 0.6931471805599453,
+        "SvN_minus_S2_gap_nats": 0.2616240718822739
+      },
+      {
+        "x_over_x0": 2.0,
+        "n_bar_tidal": 2.0,
+        "purity_lindblad": 0.20000001800524686,
+        "purity_co_arising_exact": 0.2,
+        "purity_rel_err": 9.002623424514411e-08,
+        "S_vN_exact": 1.9095425048844386,
+        "S_renyi2_exact": 1.6094379124341003,
+        "SvN_minus_S2_gap_nats": 0.30010459245033827
+      },
+      {
+        "x_over_x0": 4.0,
+        "n_bar_tidal": 8.0,
+        "purity_lindblad": 0.05882646545616131,
+        "purity_co_arising_exact": 0.058823529411764705,
+        "purity_rel_err": 4.9912754742309495e-05,
+        "S_vN_exact": 3.1394888625872888,
+        "S_renyi2_exact": 2.833213344056216,
+        "SvN_minus_S2_gap_nats": 0.3062755185310726
+      }
+    ],
+    "max_purity_rel_err": 4.9912754742309495e-05,
+    "max_SvN_rel_err": 9.205649646340016e-05,
+    "non_equilibrium_prediction": "Unlike a static R\u00e9nyi-2 free-energy ansatz, the bosonic Lindblad master equation predicts (1) exact quantum von Neumann entropy S_vN = (1+n)ln(1+n) - n ln(n) exceeding S_2 by +0.307 nats (1-ln2) in deep clusters (and up to +0.26 nats at x=x_0), and (2) finite relaxation time tau_relax = gamma_0^-1 for infalling/backsplash galaxies crossing the group cliff x = x_0."
+  },
+  "part2_keldysh_retarded_helmholtz": {
+    "causal_cell_light_crossing_tau_yr": 1.467703699725345,
+    "kramers_kronig_helmholtz_checks": [
+      {
+        "k_pc_inv": 0.1,
+        "Re_GR_static_from_KK": 0.9979591327561687,
+        "helmholtz_inv_exact": 0.9979790923380156,
+        "rel_err": 2.0000000000213447e-05,
+        "pole_Im_omega_tau": -1.002025,
+        "causal_and_ghost_free": true
+      },
+      {
+        "k_pc_inv": 1.0,
+        "Re_GR_static_from_KK": 0.8315841995841994,
+        "helmholtz_inv_exact": 0.8316008316008315,
+        "rel_err": 2.000000000016822e-05,
+        "pole_Im_omega_tau": -1.2025000000000001,
+        "causal_and_ghost_free": true
+      },
+      {
+        "k_pc_inv": 10.0,
+        "Re_GR_static_from_KK": 0.04705788235294118,
+        "helmholtz_inv_exact": 0.047058823529411764,
+        "rel_err": 1.999999999994194e-05,
+        "pole_Im_omega_tau": -21.25,
+        "causal_and_ghost_free": true
+      }
+    ],
+    "max_kk_rel_err": 2.0000000000213447e-05,
+    "swampland_resolution": "In the Keldysh open-quantum framework, both Water screening length lam_D and Wind collective correlation length r_V are the SINGLE hydrodynamic correlation length sqrt(D_ent/gamma_0) of the vacuum density matrix rho_vac. No fundamental U(1) gauge boson or fine-tuned BPS point (kappa_GL = 1/sqrt(2)) is invoked, eliminating the Magnetic WGC Swampland obstruction identically."
+  },
+  "part3_binary_pulsar_dissipative_lag": {
+    "PSR_B1913p16_Hulse_Taylor": {
+      "semi_major_axis_m": 1949051778.1418178,
+      "g_N_m_s2": 98.80010784733322,
+      "g_Water_over_gN_conservative_upper": 2.3930097203646575e-26,
+      "worstcase_resonant_dPb_dt_lag": 2.255358527239972e-25,
+      "ratio_to_GR_quadrupole_decay": 9.387157775909315e-14,
+      "observational_2sigma_bound": 0.0016,
+      "passes_Hulse_Taylor_by_factor": 17044562776.031654
+    },
+    "wide_binary_10kAU_causal_lag": {
+      "tau_vac_yr": 1.467703699725345,
+      "Omega_tau_rad": 9.221854321407407e-06,
+      "fractional_orbital_drag_per_orbit": 6.178642395342963e-11
+    }
+  }
+}

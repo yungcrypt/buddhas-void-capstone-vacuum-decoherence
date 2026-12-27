@@ -174,6 +174,59 @@ class TestPaper9Capstone(unittest.TestCase):
         rem = vds.hayward_entanglement_remnant_scales(1.5)
         self.assertAlmostEqual(rem["remnant_mass_over_M_Planck"], 0.8976, delta=0.005)
 
+    def test_15_open_quantum_lindblad_and_keldysh_derivation(self) -> None:
+        d = json.loads((RESULTS / "05_open_quantum_lindblad_keldysh_derivation.json").read_text())
+        p1 = d["part1_exact_fock_lindblad_derivation"]
+        # All 3 initial conditions + full density-matrix superposition converge to f_coh(x_0) = 0.5
+        for ic in p1["initial_condition_independence_at_x0"].values():
+            self.assertLess(ic["rel_err"], 1e-5)
+            self.assertGreater(ic["quantum_entropy_excess_SvN_minus_S2"], 0.25)
+        self.assertLess(p1["full_density_matrix_superposition_check"]["rel_err"], 1e-4)
+        self.assertLess(p1["max_purity_rel_err"], 1e-4)
+        self.assertLess(p1["max_SvN_rel_err"], 1e-4)
+        # Keldysh Kramers-Kronig + causal ghost-free poles + Hulse-Taylor PSR B1913+16 safety
+        p2 = d["part2_keldysh_retarded_helmholtz"]
+        self.assertLess(p2["max_kk_rel_err"], 1e-4)
+        for chk in p2["kramers_kronig_helmholtz_checks"]:
+            self.assertTrue(chk["causal_and_ghost_free"])
+        p3 = d["part3_binary_pulsar_dissipative_lag"]
+        self.assertGreater(p3["PSR_B1913p16_Hulse_Taylor"]["passes_Hulse_Taylor_by_factor"], 1e9)
+        # Direct library check
+        lb = vds.lindblad_thermal_purity_and_entropy(5.596946211704709e-6)
+        self.assertAlmostEqual(lb["purity_ss"], 0.5, places=12)
+        self.assertGreater(lb["SvN_minus_S2_gap"], 0.26)
+
+    def test_16_exact_paper8_aether_bh_universal_horizon(self) -> None:
+        d = json.loads((RESULTS / "06_exact_aether_bh_and_lisa_emri_dichotomy.json").read_text())
+        p1 = d["part1_exact_paper8_aether_bh"]
+        self.assertAlmostEqual(p1["c_GW_over_c"], 1.0, places=15)
+        self.assertAlmostEqual(p1["universal_horizon_rUH_over_RS"], 0.75, delta=1e-4)
+        self.assertGreater(p1["spin0_sound_horizon_rs0_over_RS"], 0.75)
+        self.assertLess(p1["W_algebraic_factorization_max_err"], 1e-14)
+        self.assertLess(p1["T_UH_rel_err"], 1e-9)
+        self.assertAlmostEqual(p1["T_UH_over_T_Hawking_GR"], 1.088662, delta=1e-5)
+        # Direct library check
+        uh = vds.paper8_universal_horizon_scales()
+        self.assertAlmostEqual(uh["r_UH_over_RS"], 0.75, places=12)
+
+    def test_17_host_halo_lisa_emri_and_smbh_spike_dichotomy(self) -> None:
+        d = json.loads((RESULTS / "06_exact_aether_bh_and_lisa_emri_dichotomy.json").read_text())
+        sys_d = d["part2_host_halo_smbh_spike_emri_dichotomy"]["host_halo_emri_spike_dichotomy"]
+        # Spiral & dwarf EMRIs: 0 rad in Co-Arising vs > 2000 rad in LCDM!
+        for k in ("Dwarf_IMBH_1e4Msun_EMRI", "Spiral_SMBH_1e5Msun_EMRI"):
+            self.assertEqual(sys_d[k]["LISA_1yr_dephasing_rad_CoArising"], 0.0)
+            self.assertGreater(sys_d[k]["LISA_1yr_dephasing_rad_LCDM"], 2000.0)
+        # Sgr A*: 0 M_sun inside 1400 R_S vs > 500 M_sun in LCDM
+        self.assertEqual(sys_d["MilkyWay_SgrA_4p3e6Msun"]["M_spike_inside_1400RS_Msun_CoArising"], 0.0)
+        self.assertGreater(sys_d["MilkyWay_SgrA_4p3e6Msun"]["M_spike_inside_1400RS_Msun_LCDM"], 500.0)
+        # Cluster BCG EMRI: > 3000 rad in Co-Arising vs 0 rad in Pure MOND, with saturated barrier << 1e-50!
+        bcg = sys_d["ClusterBCG_1e5Msun_EMRI"]
+        self.assertGreater(bcg["LISA_1yr_dephasing_rad_CoArising"], 3000.0)
+        self.assertEqual(bcg["LISA_1yr_dephasing_rad_PureMOND"], 0.0)
+        self.assertLess(bcg["wind_barrier_force_over_BH_grav_at_10RS"], 1e-50)
+        # M87* in Virgo hosts full condensed Wind spike
+        self.assertGreater(sys_d["Virgo_M87_6p5e9Msun"]["M_spike_inside_1400RS_Msun_CoArising"], 1e7)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -325,7 +325,7 @@ def bps_wgc_swampland_audit(lam_d_pc: float = 0.45, x0: float = 5.59694621170470
 
 def hayward_entanglement_remnant_scales(c_log: float = 1.5) -> dict:
     """Exact Hayward-entanglement regular BH de Sitter core and extremal zero-temperature
-    remnant scales locked to l_UV = sqrt(c_log / pi) * l_P."""
+    remnant scales locked to l_UV = sqrt(c_log / pi) * l_P (illustrative UV ansatz)."""
     l_uv_over_lP = math.sqrt(c_log / math.pi)
     rs_crit_over_lUV = 1.5 * math.sqrt(3.0)
     return {
@@ -334,4 +334,34 @@ def hayward_entanglement_remnant_scales(c_log: float = 1.5) -> dict:
         "core_Kretschmann_lUV4": 24.0,
         "remnant_RS_over_lUV": rs_crit_over_lUV,
         "remnant_mass_over_M_Planck": 0.5 * rs_crit_over_lUV * l_uv_over_lP,
+    }
+
+
+def lindblad_thermal_purity_and_entropy(x: float, x0: float = 5.596946211704709e-6) -> dict:
+    """Exact open-quantum bosonic Lindblad steady-state observables for tidal occupation
+    n_bar(x) = (1/2) (x / x_0)^2:
+      purity Tr(rho_ss^2) = 1 / (1 + 2 n_bar) = [1 + (x/x_0)^2]^{-1}
+      exact von Neumann entropy S_vN = (1+n) ln(1+n) - n ln(n) != S_2."""
+    n_bar = 0.5 * ((x / x0) ** 2)
+    purity = 1.0 / (1.0 + 2.0 * n_bar)
+    s_vn = (1.0 + n_bar) * math.log(1.0 + n_bar) - (n_bar * math.log(n_bar) if n_bar > 0.0 else 0.0)
+    s_2 = -math.log(purity)
+    return {
+        "n_bar_tidal": n_bar,
+        "purity_ss": purity,
+        "S_vN_nats": s_vn,
+        "S_renyi2_nats": s_2,
+        "SvN_minus_S2_gap": s_vn - s_2,
+    }
+
+
+def paper8_universal_horizon_scales(c14: float = 5.0e-10, c2: float = 0.05) -> dict:
+    """Exact spherical c_13 = 0 Einstein-Aether black-hole Universal Horizon scales
+    directly from Paper VIII's PPN-safe parameter band."""
+    c_S = math.sqrt((c2 * (2.0 - c14)) / (c14 * (2.0 + 3.0 * c2)))
+    return {
+        "c_S_over_c": c_S,
+        "r_UH_over_RS": 0.75,
+        "T_UH_over_T_GR": (4.0 / 3.0) * math.sqrt(2.0 / 3.0),
+        "delta_gtt_at_RS": -c14 / 48.0,
     }
