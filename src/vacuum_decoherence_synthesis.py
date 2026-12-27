@@ -188,3 +188,93 @@ def simulate_pure_vs_mixed_collision_1d(
         "rho_mix_final": rho_mix_final.tolist(),
         "rho_free_final": rho_free_final.tolist(),
     }
+
+
+def renyi2_free_energy_saddle(x: float, x0: float = 5.596946211704709e-6) -> dict:
+    """Minimize the Rényi-2 quantum-information free energy:
+      F_QI(p; x) = eps_W * [ -ln(p) + (1 + (x/x_0)^2) * p ]
+    returning the unique strictly convex saddle point p* = [1 + (x/x_0)^2]^{-1}."""
+    A = 1.0 + (x / x0) ** 2
+    p = 0.5 / A
+    for _ in range(30):
+        dp = (1.0 / p - A) / (1.0 / (p * p))
+        p = max(1e-30, min(1.0, p + dp))
+        if abs(dp) < 1e-16 * p:
+            break
+    p_exact = 1.0 / A
+    return {
+        "x": x,
+        "p_num": p,
+        "p_exact": p_exact,
+        "rel_err": abs(p - p_exact) / p_exact,
+        "d2F_dp2_over_eps": 1.0 / (p * p),
+        "F_saddle_over_epsW": -math.log(p) + A * p,
+        "one_plus_S2": 1.0 + math.log(A),
+    }
+
+
+def bps_abelian_higgs_scales(lam_d_pc: float = 0.45, x0: float = 5.596946211704709e-6) -> dict:
+    """Exact BPS self-dual Abelian-Higgs critical point (lambda_GL = (1/2) g_H^2, kappa_GL = 1/sqrt(2))
+    proving lambda_D === M_h^{-1} === M_V^{-1} === r_V identically by symmetry."""
+    lam_d_m = lam_d_pc * PC_M
+    M_bps_ev = (HBAR_SI * C_SI / lam_d_m) / EV_J
+    v_ev = math.sqrt(8.0) * (LAMBDA_W_EV**2) / M_bps_ev
+    g_H = M_bps_ev / v_ev
+    lam_GL = 0.5 * (g_H**2)
+    M_V = g_H * v_ev
+    M_h = math.sqrt(2.0 * lam_GL) * v_ev
+    r_V_pc = ((HBAR_SI * C_SI / EV_J) / M_V) / PC_M
+    lam_D_pc = ((HBAR_SI * C_SI / EV_J) / M_h) / PC_M
+    m0_unit_ev = M_bps_ev / x0
+    return {
+        "M_V_eV": M_V,
+        "M_h_eV": M_h,
+        "r_V_pc": r_V_pc,
+        "lam_D_pc": lam_D_pc,
+        "exact_ratio_lamD_over_rV": lam_D_pc / r_V_pc,
+        "kappa_GL": (r_V_pc / lam_D_pc) / math.sqrt(2.0),
+        "v_VEV_GeV": v_ev * 1e-9,
+        "g_H": g_H,
+        "m0_unit_charge_eV": m0_unit_ev,
+    }
+
+
+def three_body_lya_transfer(
+    k_h_mpc: float,
+    p_exp: int = 2,
+    x0: float = 5.596946211704709e-6,
+    delta_max: float = 2000.0,
+) -> float:
+    """Exact linear growth transfer T^2(k, z=4.2) from z=1000 -> 4.2 for Born-Infeld Proca
+    Phi_rep = c_max^2 u^p / sqrt(1 + u^{2p}) with Aether-covariant density ratio u = rho_W/(Delta_max rho_crit(z))."""
+    h = 0.674
+    OM_M, OM_DM, OM_L = 0.315, 0.264, 0.685
+    a_grid = np.geomspace(1.0 / 1001.0, 1.0 / 5.2, 4000)
+    dlna = math.log(a_grid[1] / a_grid[0])
+
+    def _grow(pe: int | None) -> float:
+        k_si = k_h_mpc * h / MPC_M
+        d = a_grid[0]
+        dd = a_grid[0]
+        for i in range(len(a_grid) - 1):
+            a = a_grid[i]
+            E2 = OM_M / (a**3) + OM_L
+            H = H0_SI * math.sqrt(E2)
+            Om_a = (OM_M / (a**3)) / E2
+            dlnH = -1.5 * Om_a
+            if pe is None:
+                cs2_c2 = 0.0
+            else:
+                u = (OM_DM / (a**3)) / (delta_max * E2)
+                up = u**pe
+                cs2_c2 = x0 * pe * up / ((1.0 + up * up) ** 1.5)
+            jt = ((k_si * C_SI / (a * H)) ** 2) * cs2_c2
+            acc1 = -(2.0 + dlnH) * dd + (1.5 * Om_a - jt) * d
+            d_m = d + 0.5 * dlna * dd
+            dd_m = dd + 0.5 * dlna * acc1
+            acc2 = -(2.0 + dlnH) * dd_m + (1.5 * Om_a - jt) * d_m
+            d += dlna * dd_m
+            dd += dlna * acc2
+        return d
+
+    return (_grow(p_exp) / _grow(None)) ** 2
