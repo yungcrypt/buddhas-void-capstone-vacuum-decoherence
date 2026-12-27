@@ -1,0 +1,207 @@
+\documentclass[aps,prd,twocolumn,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\ifdefined\XeTeXpdffile
+  \newcommand{\embedpdf}[2]{\XeTeXpdffile "#2" width #1\relax}
+\else
+  \usepackage{graphicx}
+  \newcommand{\embedpdf}[2]{\includegraphics[width=#1]{#2}}
+\fi
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{Gravitational Decoherence of a Finite-Bandwidth Vacuum:\\
+A Capstone Synthesis of Co-Arising Gravity, Relativistic Chemistry, and Supercritical QED}
+
+\author{Peyton Randolph Barrett}
+\email{p@eftc.us}
+\affiliation{Independent Theoretical Physics Research}
+
+\date{December 27, 2026}
+
+\begin{abstract}
+Across an eight-paper research program spanning relativistic gravity, cosmology, dissociative galaxy clusters, Solar-neighborhood dynamics, relativistic atomic chemistry, surface catalysis, isotope-shift King plots, and supercritical QED, a single rational quadratic response law---the \emph{Co-Arising Scaling Law}, $R(x) = R_0[1 + (x/x_0)^2]^s$ ($s \in \{+1,-1\}$)---repeatedly governs relativistic phase boundaries. In its four-dimensional relativistic effective field theory (EFT), however, unifying all gravitational regimes requires three distinct macroscopic fields: a gravitational Aether $A_\mu$, a disformal Helmholtz-screened \emph{Water} scalar $\phi$, and a Born--Infeld saturating Proca \emph{Wind} vector $V_\mu$. Here we synthesize the full portfolio and propose a single deeper organizing postulate---inspired by relational non-substantialism (\emph{\'S\=unyat\=a} / \emph{Prat\={\i}tyasamutp\=ada}) and Vasubandhu's stratified cosmology---that explains \emph{why} these three sectors behave as complementary faces of one medium: \textbf{Gravitational Decoherence of a Finite-Bandwidth Vacuum}. In this framework, the gravitational vacuum is a single quantum-entangled medium characterized by a finite causal bandwidth (energy density $\varepsilon_W = a_0^2/(8\pi G) = (0.801\;\mathrm{meV})^4$), a spatial coherence cell $\lambda_D$ obeying the Bekenstein--Hawking holographic entropy bound ($S_{\rm cell}/S_{\rm BH} = 6.2\times 10^{-12} \ll 1$), and a gravitational state purity $f_{\rm coh}(x) = \mathrm{Tr}(\hat{\rho}_{\rm vac}^2) = [1 + (x/x_0)^2]^{-1}$. In shallow galactic wells ($x \ll x_0, r \gg \lambda_D$), pure-state coherence ($f_{\rm coh} \to 1$) drives collective MONDian polarization (\emph{Water}); once binding exceeds $\varepsilon_W = \rho_{\max} c_{\max}^2$ (deriving $c_{\max} = 709.2\;\mathrm{km\,s^{-1}}$), the vacuum decoheres into a multi-stream collisionless mixed ensemble (\emph{Wind}, $N_{\rm eff} = 1/f_{\rm coh} \sim 40\text{--}205$ in clusters), which we demonstrate numerically suppresses head-on collision distortion by $98.5\times$ ($0.27\%$ vs.\ $26.5\%$) compared to a pure-state wavefunction; and inside one coherence cell ($r \ll \lambda_D$), finite spatial resolution restores Einstein GR across the Solar System and wide binaries. Maintaining strict scientific epistemology, we stratify all results into Level~A (proved and numerically verified EFT theorems, atomic/QED laws, and an explicit ledger of our own retired mechanisms), Level~B (pre-registered near-term falsification targets), and Level~C (the open quantum-information derivation coupling Einstein's metric directly to $\hat{\rho}_{\rm vac}$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction: Why Three Macroscopic Fields Point to One Vacuum State}
+\label{sec:intro}
+
+Modern fundamental physics operates across two remarkably accurate yet conceptually fragmented pillars: General Relativity plus collisionless cold dark matter ($\Lambda$CDM) on cosmic scales~\cite{Planck2020,Clowe2006}, and relativistic Dirac--QED quantum mechanics on atomic and nuclear scales~\cite{Pyykko2012,Reinhardt1981}. Over the course of eight preceding standalone studies (Papers~I--VIII), we tested whether a single relational response structure---the \emph{Co-Arising Scaling Law},
+\begin{equation}
+  R(x) = R_0\left[1 + \left(\frac{x}{x_0}\right)^2\right]^s, \qquad s \in \{+1, -1\},
+  \label{eq:coarising}
+\end{equation}
+anchors empirical regularities across both arenas: gravitational potential depth $x \equiv |\Phi|/c^2$ on astrophysical scales, and dimensionless Coulomb coupling $x \equiv Z\alpha$ on relativistic atomic scales.
+
+In Paper~VIII, we succeeded in unifying our gravitational findings into a single four-dimensional Einstein-compatible master action clearing every major classical and cosmological constraint simultaneously: exact gravitational-wave speed $c_{\rm GW} = c$, exact lensing equivalence $\Phi_{\rm lens} = \Psi_{\rm dyn}$ ($\gamma_{\rm PPN} = 1$), zero ghosts, strict scalar subluminality, exact 3D nonlinear active-MOND Noether momentum conservation ($4.40\times 10^{-11}\,F_{\rm ph}$), Solar System Cassini $Q_2$ ($0.889\sigma$~\cite{Park2026}), wide binaries ($+0.00067\%$ at $10\;\mathrm{kAU}$~\cite{Banik2024}), open clusters ($94.8\text{--}99.5\%$ MOND retention~\cite{Kroupa2022,Kos2024}), 83 SPARC spirals ($0.11602\;\mathrm{dex}$~\cite{Lelli2016}), zero-cut CLASH weak lensing ($\chi^2(13) = 11.96$~\cite{Umetsu2016}), moving Bullet Cluster collisions ($-0.20\;\mathrm{kpc}$, $95.5\%$ crossing), Lyman-$\alpha$ clustering ($T^2 = 1.0000$~\cite{Rogers2021}), and Painlev\'e--Gullstrand black-hole horizon regularity.
+
+Yet stepping back from the mathematical machinery of Paper~VIII reveals a striking conceptual question: \emph{why} does that 4D effective field theory (EFT) still require three separate dark-sector fields---a gravitational Aether $A_\mu$, a Helmholtz-screened \emph{Water} scalar $\phi$, and a Born--Infeld Proca \emph{Wind} vector $V_\mu$?
+
+Guided by the philosophical heuristics that initiated this program---relational emptiness (\emph{\'S\=unyat\=a} / \emph{Prat\={\i}tyasamutp\=ada}) and Vasubandhu's stratified cosmology in the \emph{Abhidharmako\'sa}~\cite{VasubandhuAbhidharma}---the answer is immediate: classical field theory still models spacetime, modified gravity, and dark matter as separate, self-existent substances bolted onto each other, and can represent only \emph{pure} classical field configurations (single wavefunctions $\Psi$) rather than mixed quantum states. The purpose of this capstone paper is threefold:
+\begin{enumerate}
+  \item \textbf{Level~A Synthesis:} Consolidate all proved theorems, verified cross-scale benchmarks (Papers~I--VIII), and honestly retired/falsified mechanisms into one auditable ledger.
+  \item \textbf{Level~C Unifying Postulate:} Formulate \emph{Gravitational Decoherence of a Finite-Bandwidth Vacuum} in terms of a single vacuum density matrix $\hat{\rho}_{\rm vac}$, demonstrate numerically why pure-to-mixed decoherence resolves the Bullet Cluster shock obstruction, and state transparently what quantum-information derivation remains open.
+  \item \textbf{Level~B Falsification Scorecard:} Lock every decisive, near-term experimental tie-breaker across astrophysics, cosmology, atomic chemistry, and heavy-ion QED with zero post-hoc retuning.
+\end{enumerate}
+
+\section{The Fundamental Postulate: Gravitational Decoherence of a Finite-Bandwidth Vacuum}
+\label{sec:postulate}
+
+In the spirit of Jacobson's entanglement-equilibrium derivation of Einstein's equation~\cite{Jacobson2016} and Verlinde's entropic-gravity program~\cite{Verlinde2017}, but incorporating our empirically verified decoherence scale $x_0$ and spatial resolution floor $\lambda_D$ directly from the start, we advance the following unifying postulate:
+
+\begin{quote}
+\textbf{Postulate (Finite-Bandwidth Vacuum Decoherence):} \emph{Outside ordinary matter, the gravitational vacuum is a single quantum-entangled medium characterized by a finite causal bandwidth---anchored by the vacuum polarization energy density $\varepsilon_W \equiv a_0^2/(8\pi G) = (0.801\;\mathrm{meV})^4$ and spatial coherence cell $\lambda_D$---whose local quantum state is described by a density matrix $\hat{\rho}_{\rm vac}$ with gravitational purity}
+\begin{equation}
+  f_{\rm coh}(x) \equiv \mathrm{Tr}(\hat{\rho}_{\rm vac}^2) = [1 + (x/x_0)^2]^{-1} \in (0, 1].
+  \label{eq:purity}
+\end{equation}
+\end{quote}
+
+Three physical regimes emerge directly from this single postulate without invoking independent dark-matter and modified-gravity substances [Fig.~\ref{fig:cross_scale}(a), Table~\ref{tab:vasubandhu}]:
+\begin{enumerate}
+  \item \textbf{Coherent Pure-State Phase (Water, $x \ll x_0$, $r \gg \lambda_D$):} In shallow galactic potentials ($x \sim 6\times 10^{-7}$ in SPARC spirals), $\hat{\rho}_{\rm vac}$ remains nearly pure ($f_{\rm coh} = 0.989$, effective stream multiplicity $N_{\rm eff} \equiv 1/f_{\rm coh} = 1.01$, R\'enyi-2 entropy $S_2 = -\ln\mathrm{Tr}(\hat{\rho}_{\rm vac}^2) = 0.011\;\mathrm{nats}$). Long-range phase coherence enables collective vacuum polarization around baryons, generating the tight galactic Radial Acceleration Relation ($0.11602\;\mathrm{dex}$ across 83 SPARC spirals).
+  \item \textbf{Decohered Mixed-State Phase (Wind, $x \gg x_0$):} Once gravitational binding crosses the vacuum's coherence energy budget $\rho_{\max} c_{\max}^2 = \varepsilon_W = a_0^2/(8\pi G)$---canceling $8\pi G$ identically to fix $x_0 = c_{\max}^2/c^2 = 2\mathcal{K}_2/(3\Delta_{\max}) = 5.60\times 10^{-6}$ ($c_{\max} = 709.2\;\mathrm{km\,s^{-1}}$ at $\Delta_{\max}=2000$)---the vacuum decoheres sharply across the galaxy-group cliff ($f_{\rm coh} = 0.500$, $S_2 = \ln 2$ at $x = x_0$) into a classical multi-stream mixed ensemble: $f_{\rm coh} = 0.025$ ($N_{\rm eff} = 40.1$, $S_2 = 3.69\;\mathrm{nats}$) in REXCESS clusters, $f_{\rm coh} = 0.0049$ ($N_{\rm eff} = 205$, $S_2 = 5.32\;\mathrm{nats}$) in CLASH clusters, and $f_{\rm coh} = 1.25\times 10^{-10}$ ($S_2 = 22.8\;\mathrm{nats}$) on a black-hole horizon. Turning off coherence automatically turns off the \emph{Water} force ($a_{\rm eff}(x) = a_0 f_{\rm coh}(x) \to 0$) while enabling collisionless multi-stream interpenetration in cluster mergers!
+  \item \textbf{Short-Distance Resolution Floor (K\d{s}a\d{n}ikav\=ada, $r \ll \lambda_D$):} Just as Vasubandhu's doctrine of momentariness rejects infinitely sharp static point-substances, a finite-bandwidth vacuum cannot polarize coherently below its minimum causal cell radius $\lambda_D \sim 0.1\text{--}0.8\;\mathrm{pc}$. Computing the thermodynamic capacity of one coherence cell at the Unruh--Milgrom temperature $T_0 = \hbar a_0/(2\pi c k_B) = 4.87\times 10^{-31}\;\mathrm{K}$ yields cell energy $E_{\rm cell} = \frac{4}{3}\pi\lambda_D^3\varepsilon_W = 5.39\times 10^{-10}\,M_\odot c^2$ ($\lambda_D = 0.45\;\mathrm{pc}$) and entropy ratio $S_{\rm cell}/S_{\rm BH}(\lambda_D) = 6.18\times 10^{-12} \ll 1$, comfortably satisfying the Bekenstein--Hawking holographic entropy bound while smoothly restoring pure Einstein GR inside wide binaries and the Solar System.
+\end{enumerate}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Structural correspondence between Vasubandhu's relational cosmology, the Paper~VIII 4D macroscopic EFT, and the Paper~IX finite-bandwidth vacuum decoherence postulate.}
+\label{tab:vasubandhu}
+\begin{tabular}{@{}p{0.21\textwidth}p{0.23\textwidth}p{0.31\textwidth}p{0.19\textwidth}@{}}
+\toprule
+Conceptual Principle & Paper~VIII Macroscopic EFT & Vacuum Decoherence Meaning ($\hat{\rho}_{\rm vac}$) & Verified Scale / Gate \\
+\midrule
+\emph{\=Ak\=a\'sa} (Unobstructed Space) & Metric $g_{\mu\nu}$ + Einstein--Hilbert $R$ & Unobstructed geometric arena & $c_{\rm GW} = c$, $\gamma_{\rm PPN} = 1$ \\
+Pure vs.\ Mixed State & Aether $A_\mu$ + Water $\phi$ + Proca $V_\mu$ & Single $\hat{\rho}_{\rm vac}$ with purity $f_{\rm coh}(x) = [1+(x/x_0)^2]^{-1}$ & SPARC $0.116\;\mathrm{dex}$; CLASH $11.96$ \\
+Phase Energy Equivalence & Barrier speed $c_{\max} = 709.2\;\mathrm{km\,s^{-1}}$ & $\rho_{\max} c_{\max}^2 = \varepsilon_W = a_0^2/(8\pi G) = (0.801\;\mathrm{meV})^4$ & $8\pi G$ cancels identically \\
+\emph{K\d{s}a\d{n}a} / Finite Cell & Helmholtz length $\lambda_D \approx 0.45\;\mathrm{pc}$ & Minimum coherent entanglement cell ($S_{\rm cell}/S_{\rm BH} \ll 1$) & Cassini $0.89\sigma$; WB $+0.0007\%$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.96\textwidth}{fig1_universal_coarising_cross_scale_map.pdf}
+  \caption{\textbf{Universal Co-Arising Scaling Law across gravity and relativistic atomic physics.} (a) Gravitational vacuum state purity $f_{\rm coh}(x) = \mathrm{Tr}(\hat{\rho}_{\rm vac}^2) = [1+(x/x_0)^2]^{-1}$ (solid navy, coherent \emph{Water}) and decohered mixed-state fraction $1-f_{\rm coh}(x)$ (dashed orange, multi-stream \emph{Wind}) across seven orders of magnitude in $x = |\Phi|/c^2$ ($x_0 = 5.60\times 10^{-6}$). (b) Zero-parameter Dirac Pad\'e $[0/2]$ contraction hierarchy $R(Z)/R_0 = [1 + (Z/Z_0(m))^2]^{-1}$ with $Z_0(m) = (2/m)^{1/2}\,\alpha^{-1}$ for bond lengths/hardness ($m=1$, $Z_0=193.8$), ionization potentials ($m=2$, $Z_0=137.0$), and spin--orbit splittings ($m=3.5$, $Z_0=103.6$).}
+  \label{fig:cross_scale}
+\end{figure*}
+
+\subsection{Pure-State Shock vs.\ Mixed-State Transmission: Numerical Proof of Principle}
+
+Why did classical single-wavefunction superfluid dark matter fail head-on Bullet Cluster collisions in Paper~VI via a $5\times$ central Euler shock ($0\%$ crossing), whereas multi-stream \emph{Wind} sailed straight through at $-0.20\;\mathrm{kpc}$ ($95.5\%$ crossing)? A classical field equation can evolve only a \emph{pure state} ($\mathrm{Tr}(\hat{\rho}^2) = 1$, a single macroscopic wavefunction $\Psi = \Psi_L + \Psi_R$), forcing counter-propagating streams to interfere constructively and self-interact violently.
+
+Figure~\ref{fig:pure_mixed}(a) demonstrates this directly in an exact unitary 1D split-step experiment starting from identical initial spatial densities $\rho(x,0) = |\Psi_L|^2 + |\Psi_R|^2$ with counter-streaming velocities $\pm v_0$:
+\begin{itemize}
+  \item \textbf{Pure Coherent State ($f_{\rm coh} = 1.00$):} Single Gross--Pitaevskii evolution generates a $1.51\times$ central interference spike at overlap and leaves a $26.5\%$ ($L_1 = 0.2646$) distortion relative to free ballistic streaming.
+  \item \textbf{Decohered Mixed State ($f_{\rm coh} = 0.02$, cluster purity):} Evolving the incoherent density matrix $\hat{\rho} = \frac{1}{2}|\Psi_L\rangle\langle\Psi_L| + \frac{1}{2}|\Psi_R\rangle\langle\Psi_R|$ with decohered self-coupling $f_{\rm coh} g_{\rm int}$ eliminates cross-interference entirely and drops ballistic distortion by $98.5\times$ to $0.27\%$ ($L_1 = 0.00269$), visually indistinguishable from free collisionless dark matter.
+\end{itemize}
+This confirms the core insight of the postulate: collisionless cluster interpenetration is the macroscopic signature of \emph{state decoherence} ($\mathrm{Tr}(\hat{\rho}_{\rm vac}^2) \ll 1$), not a separate particle sector bolted onto modified gravity.
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.96\textwidth}{fig2_pure_vs_mixed_vacuum_decoherence.pdf}
+  \caption{\textbf{Quantum-information mechanism of the Bullet Cluster transition.} (a) Head-on 1D collision from identical initial densities: a pure coherent state ($\mathrm{Tr}(\hat{\rho}^2) = 1$, dashed red) suffers a $1.51\times$ overlap spike and $26.5\%$ post-crossing distortion, whereas a cluster-purity decohered mixed ensemble ($f_{\rm coh} = 0.02$, solid green) tracks free ballistic streaming (dotted gray) to $0.27\%$ ($98.5\times$ cleaner transmission). (b) Vacuum R\'enyi-2 entropy $S_2(x) = \ln[1+(x/x_0)^2]$ rising smoothly from $0.011\;\mathrm{nats}$ in spirals to $3.7\text{--}5.3\;\mathrm{nats}$ in clusters and $22.8\;\mathrm{nats}$ at a black-hole horizon, while the $\lambda_D = 0.45\;\mathrm{pc}$ coherence cell obeys the holographic bound ($S_{\rm cell}/S_{\rm BH} = 6.2\times 10^{-12} \ll 1$).}
+  \label{fig:pure_mixed}
+\end{figure*}
+
+\section{Level A: Master Synthesis of Papers I--VIII and Honest Falsification Ledger}
+\label{sec:level_a}
+
+To keep the distinction between proved science and open conjecture razor-sharp, Table~\ref{tab:portfolio} consolidates the verified \textbf{Level~A} quantitative pillars across all eight preceding papers, spanning both gravitational astrophysics/cosmology (Papers~I, IV, VI, VII, VIII) and relativistic atomic chemistry, catalysis, isotope-shift spectroscopy, and supercritical QED (Papers~II, III, V) [Fig.~\ref{fig:cross_scale}(b), Fig.~\ref{fig:architecture}].
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.0pt}
+\caption{Level~A Master Synthesis Ledger of the nine-paper \emph{Co-Arising Scaling Law} portfolio (verified results and honest scope boundaries).}
+\label{tab:portfolio}
+\begin{tabular}{@{}p{0.05\textwidth}p{0.21\textwidth}p{0.39\textwidth}p{0.28\textwidth}@{}}
+\toprule
+Paper & Domain & Verified Quantitative Result (Level~A) & Key Scope / Caveat \\
+\midrule
+I & AeST/EMOND Gravity \& CMB & $N=151$ blind SC CLASH $\chi^2=16.0/22.2$; MCMC $L_{\rm grad}<1.5\times 10^{-4}\;\mathrm{pc}$ & Post-hoc $2R_{200}$ cut; Cassini $Q_2$ caveat \\
+II & Relativistic Chemistry \& Catalysis & Zero-param $Z_0(m)=193.8\,m^{-1/2}$; blind $I_1$ $3.69\%$; hardness $2\eta$; $\Delta\mathrm{BIC}=+14.4$ & Bulk alloys require Miedema $(\phi^*, n_{\rm ws}^{1/3})$ \\
+III & King-Plot Isotope Shifts & Finite-nucleus Casimir poles ($Z_{\rm crit}\approx 172$); $10\text{--}100\;\mathrm{MeV}$ Yukawa bounds & Relativistic SM baseline must precede BSM \\
+IV & Nonlinear \emph{Wind} SP Dynamics & 1D/2D convergence ($p=4\text{--}5$); $10:1$ leading slingshot; FLRW $r_c\propto\xi^{0.60}$ & $f_{\rm cond}=1$ excluded by Ly$\alpha$; $f_{\rm cond}\lesssim 0.2$ \\
+V & Supercritical QED Heavy Ions & 2D Dirac+VP diving $R_{\rm cr}=2.014(Z_{\rm tot}-166.77)\;\mathrm{fm}$; FAIR $E_* \le 10^4 E_S$ & $100\times$ beyond LHC nonlinear QED reach \\
+VI & Complementary \emph{Water--Wind} & Moving Bullet $-0.20\;\mathrm{kpc}$ ($95.5\%$); collapse $91.6\text{--}97.6\%$ vs.\ $0\%$; CLASH $11.96$ & Retires static-Aether freeze-out \& 1-stream shock \\
+VII & Conservative Helmholtz--QUMOND & Exact $O(h^2)$ Noether ($1.85\times 10^{-5}\,F_{\rm ph}$); Cassini $Q_2$ $0.89\sigma$; OC $92\text{--}100\%$ & Phenomenological $\lambda_D$; static sector \\
+VIII & 4D Relativistic \& UV Completion & Disformal AQUAL ($0.116\;\mathrm{dex}$); $c_{\rm GW}=c$; 3D Noether $4.4\times 10^{-11}$; Proca $c_{\max}=709$ & $p\ge 3$ steepness \& 3+1D BBH remain open \\
+IX & Capstone Decoherence Synthesis & Vacuum density matrix $\hat{\rho}_{\rm vac}$; $98.5\times$ mixed-state shock cure; $S_{\rm cell}/S_{\rm BH}\ll 1$ & Level~C postulate; full QI derivation open \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{What We Honestly Retired Along the Way:} A credible theoretical program is defined as much by what it falsifies and discards as by what survives. Across Papers~I--VIII, our own stress tests decisively falsified and retired seven candidate ideas: (1) discrete dyadic/cuboctahedral spacetime lattices (SPARC $p=0.996$, Bullet snap-back $250\times$ too fast); (2) QCD logarithmic running or $S^4\times T^3$ crystal numerology; (3) single-operator $(\xi_{\rm cov},\mathcal{K}_2)$ unification ($10^6\text{--}3\times 10^9\times$ empty intersection); (4) static-Aether Cosh Freeze-Out (moving Bullet stalls $-460\;\mathrm{kpc}$, cluster assembly stalls at $45.5\%$) and single-stream Euler advection ($5\times$ collision shock); (5) pointwise vacuum-polarization saturation ($4.79\%$ / $20\times F_{\rm ph}$ Milky Way self-force violation); (6) pure-Maxwell Aether at $K_B = 0.05$ ($\alpha_1 = -0.40$ PPN violation) and fixed-$\rho_{\max}$ barriers ($z = 14.6$ Cosmic Dawn Lyman-$\alpha$ spike); and (7) naive Lorentz promotion $(1 + \lambda_D^2\Box)^{-1}$ ($1.42\times 10^{-23}\;\mathrm{eV}$ Pauli--Villars ghost) and claiming $\lambda_D$ was derived from Paper~VI's $\ell_Q \le 0.45\;\mathrm{pc}$ upper limit. Every surviving equation in Paper~VIII passed these exact adversarial gates.
+
+\begin{figure*}[t]
+  \centering
+  \embedpdf{0.96\textwidth}{fig3_experimental_falsification_scorecard.pdf}
+  \caption{\textbf{Stratified three-level architecture of the nine-paper program.} Level~C states the organizing quantum-information postulate ($\hat{\rho}_{\rm vac}$); Level~A anchors it in verified 4D relativistic EFT (Papers~I, IV, VI, VII, VIII) and relativistic atomic/QED laws (Papers~II, III, V); Level~B locks pre-registered experimental falsification targets across cosmology, Galactic dynamics, chemistry, and heavy-ion QED.}
+  \label{fig:architecture}
+\end{figure*}
+
+\section{Level B: Pre-Registered Experimental Falsification Scorecard}
+\label{sec:level_b}
+
+Because Paper~VIII's 4D effective field theory fixes all gravitational parameters ($a_0 = 1.20\times 10^{-10}\;\mathrm{m\,s^{-2}}$, $c_{\max} = 709.2\;\mathrm{km\,s^{-1}}$ derived from $\varepsilon_W$, $\lambda_D \in [0.10, 0.80]\;\mathrm{pc}$, zero AQUAL shape parameters) and Papers~II, III, and V lock zero-parameter relativistic atomic/QED laws, the entire framework faces sharp, near-term empirical falsification across seven independent probes (Table~\ref{tab:falsification}):
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.0pt}
+\caption{Level~B Pre-Registered Experimental Falsification Scorecard across Gravity, Cosmology, Chemistry, and QED (zero post-hoc retuning).}
+\label{tab:falsification}
+\begin{tabular}{@{}p{0.21\textwidth}p{0.19\textwidth}p{0.30\textwidth}p{0.24\textwidth}@{}}
+\toprule
+Observable / Facility & Scale / Regime & Unified Framework Prediction & Decisive Falsification Trigger \\
+\midrule
+Gaia DR4 Wide Binaries & $5\text{--}20\;\mathrm{kAU}$ ($r \ll \lambda_D$) & Strictly Newtonian ($+0.0007\%$ at $10\;\mathrm{kAU}$) & Confirmed $>+5\%$ boost at $5\text{--}10\;\mathrm{kAU}$ \\
+Open-Cluster Tidal Tails & $5\text{--}15\;\mathrm{pc}$ ($r \gg \lambda_D$) & $95\text{--}99.5\%$ MONDian asymmetry retained & Strictly symmetric Newtonian tails across all OCs \\
+Euclid / DESI Stacked Lensing & $0.1\text{--}5\;\mathrm{Mpc}$ (CLASH/groups) & Zero-cut $\Sigma(R)$ ($\chi^2=11.96$); group cliff at $5\times 10^{13}\,M_\odot$ & Smooth NFW down to $5\times 10^{11}\,M_\odot$ spirals \\
+Virgo UDG \texttt{VLSB-B} IFU $\sigma_*$ & Dwarf halo ($x \ll x_0$) & Stellar $\sigma_* \le 15\;\mathrm{km\,s^{-1}}$ ($\ge 2\times$ below $\sigma_{\rm GC}$) & Confirmed stellar $\sigma_* > 35\;\mathrm{km\,s^{-1}}$ \\
+FAIR / GSI \texttt{U+U} Positrons & $E \sim 10^4\,E_S$ (Supercritical) & $R_{\rm cr}=2.014(Z_{\rm tot}-166.77)\;\mathrm{fm}$; $\Gamma_{\rm spont}=1.44\;\mathrm{keV}$ & Peak shift outside QED+$E_* \le 10^4 E_S$ band \\
+$\mathrm{Yb}^+/\mathrm{Ca}^+$ King Plots & $Z = 20\text{--}70$ (Isotope shifts) & Finite-nucleus Casimir-pole SM curvature & Excess nonlinearity incompatible with SM \\
+Superheavy \texttt{Fl$\to$Mc}, \texttt{E119} & $Z = 114\text{--}119$ (Period 7/8) & Blind $I_1(\mathrm{E119})$ ($m=2$); $2\eta$ ($m=1$); \texttt{Fl$\to$Mc} rebound & $>10\%$ miss on blind $I_1$ / hardness scaling \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Notice the sharpest gravitational discriminant in Table~\ref{tab:falsification}: the \textbf{scale-separated transition across $\lambda_D \approx 0.45\;\mathrm{pc}$}. Standard GR+$\Lambda$CDM predicts Newtonian dynamics on \emph{both} $10\;\mathrm{kAU}$ wide binaries and $5\text{--}15\;\mathrm{pc}$ open clusters; unscreened MOND predicts non-Newtonian boosts on \emph{both}; our finite-bandwidth vacuum uniquely predicts strictly Newtonian wide binaries ($+0.0007\%$ at $10\;\mathrm{kAU}$) transitioning sharply into $95\text{--}99.5\%$ MONDian dynamics in $5\text{--}15\;\mathrm{pc}$ open clusters and $1\text{--}30\;\mathrm{kpc}$ spiral disks!
+
+\section{Level C: Epistemic Honesty and the Open Quantum-Information Frontier}
+\label{sec:level_c}
+
+Finally, we state clearly what this capstone paper has \emph{not} yet proved. While Paper~VIII delivers an explicit, ghost-free, Einstein-compatible 4D effective field theory reproducing all verified observations, the \textbf{Gravitational Decoherence of a Finite-Bandwidth Vacuum} postulate (Sec.~\ref{sec:postulate}) remains an \emph{organizing physical principle} rather than a completed microscopic derivation of $G_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}$ from quantum information theory. Completing that Level~C frontier requires solving three open mathematical problems:
+\begin{enumerate}
+  \item \textbf{Variational Entanglement-Purity Action:} Derive the Paper~VIII 4D action (Aether $A_\mu$, disformal Helmholtz-screened $\tilde{\phi}$, and Born--Infeld Proca $V_\mu$) directly as the hydrodynamic/entropic saddle point of a single quantum-information functional coupling spacetime curvature to the von Neumann entropy $S_{\rm vN}(\hat{\rho}_{\rm vac})$ and purity $\mathrm{Tr}(\hat{\rho}_{\rm vac}^2)$ across causal diamonds of radius $\lambda_D$~\cite{Jacobson2016}.
+  \item \textbf{Microscopic Derivation of $\lambda_D$ and $p \ge 3$:} Explain from one symmetry principle why the Proca mediator range $r_V \in [0.056, 5.58]\;\mathrm{pc}$ coincides with the spatial Helmholtz coherence length $\lambda_D \approx 0.45\;\mathrm{pc}$, and why the saturation profile exhibits steepness $p \ge 3$ for exact Lyman-$\alpha$ immunity.
+  \item \textbf{Full 3+1D Dynamical Relativity:} Perform nonlinear 3+1D numerical relativity simulations of binary black-hole and neutron-star inspirals in Paper~VIII's master action to test strong-field dynamical scalar/Aether/Proca radiation against LIGO--Virgo--KAGRA and Einstein Telescope waveforms.
+\end{enumerate}
+
+Even before that final quantum-information synthesis is complete, the nine-paper program has achieved its primary scientific goal: transforming a relational philosophical hypothesis into a fully auditable, zero-hype, Einstein-compatible relativistic effective theory and cross-scale atomic/QED predictive framework that stands squarely exposed to decisive experimental falsification.
+
+\section*{Data Availability}
+All numerical scripts, quantum-information collision simulations, cross-scale verification ledgers, figure generators, and automated unit tests supporting this capstone synthesis are archived in the accompanying reproduction package.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

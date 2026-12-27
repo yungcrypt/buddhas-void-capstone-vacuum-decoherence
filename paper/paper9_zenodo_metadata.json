@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "title": "Gravitational Decoherence of a Finite-Bandwidth Vacuum: A Capstone Synthesis of Co-Arising Gravity, Relativistic Chemistry, and Supercritical QED",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-27",
+    "creators": [
+      {
+        "name": "Barrett, Peyton Randolph",
+        "affiliation": "Independent Theoretical Physics Research"
+      }
+    ],
+    "description": "This capstone manuscript synthesizes our nine-paper Co-Arising Scaling Law research program across relativistic gravity, cosmology, astrophysics, relativistic atomic chemistry, surface catalysis, King-plot isotope shifts, and supercritical QED under one unifying physical postulate: Gravitational Decoherence of a Finite-Bandwidth Vacuum. Rather than bolting dark matter particles and modified-gravity forces onto spacetime as independent self-existent substances, we propose that the gravitational vacuum is a single quantum-entangled medium characterized by a finite causal bandwidth (anchored by the vacuum polarization energy density eps_W = a_0^2/(8 pi G) = (0.801 meV)^4), a spatial coherence cell lambda_D obeying the Bekenstein-Hawking holographic bound (S_cell/S_BH = 6.2e-12 << 1), and a gravitational state purity f_coh(x) = Tr(rho_vac^2) = [1 + (x/x_0)^2]^-1. In shallow galactic wells (x << x_0, r >> lambda_D), pure-state coherence (f_coh -> 1) generates collective MONDian polarization (Water); in deep cluster wells (x >> x_0), gravitational binding exceeding eps_W = rho_max c_max^2 (deriving c_max = 709.2 km/s) decoheres the vacuum into a multi-stream collisionless mixed ensemble (Wind), which we verify numerically cuts head-on collision distortion by 98.5x relative to a pure-state wavefunction; and inside a single coherence cell (r << lambda_D), finite spatial bandwidth restores Einstein GR across the Solar System and wide binaries. We strictly separate Level A (proved and numerically verified 4D relativistic EFT, nonlinear PDEs, Dirac Pade [0/2] atomic hierarchy, and an explicit ledger of our own retired/falsified mechanisms), Level B (pre-registered near-term falsification targets across Gaia DR4, open clusters, Euclid/DESI, Virgo VLSB-B, FAIR/GSI, King plots, and superheavy elements), and Level C (the open quantum-information derivation coupling Einstein's metric directly to the entanglement entropy of rho_vac).",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "quantum gravity",
+      "gravitational decoherence",
+      "entanglement equilibrium",
+      "modified gravity",
+      "dark matter",
+      "relativistic chemistry",
+      "supercritical QED",
+      "Co-Arising Scaling Law",
+      "Vasubandhu",
+      "finite-bandwidth vacuum"
+    ],
+    "language": "eng"
+  }
+}

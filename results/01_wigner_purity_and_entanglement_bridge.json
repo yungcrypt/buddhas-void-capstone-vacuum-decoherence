@@ -1,0 +1,108 @@
+{
+  "x0_coexistence": 5.596946e-06,
+  "Lambda_W_meV": 0.8010165352686902,
+  "vacuum_purity_across_environments": {
+    "Solar_System_1AU_MW": {
+      "f_coh_purity": 0.9971351998984177,
+      "f_wind_decohered": 0.002864800101582299,
+      "N_eff_streams": 1.0028730307603966,
+      "S_renyi2_nats": 0.0028689114954852596
+    },
+    "SPARC_Spiral_Disk": {
+      "f_coh_purity": 0.9886384453424816,
+      "f_wind_decohered": 0.011361554657518425,
+      "N_eff_streams": 1.0114921230415863,
+      "S_renyi2_nats": 0.011426590192065107
+    },
+    "Group_Hysteresis_Cliff": {
+      "f_coh_purity": 0.49972724707497923,
+      "f_wind_decohered": 0.5002727529250208,
+      "N_eff_streams": 2.001091607178185,
+      "S_renyi2_nats": 0.6936928352524352
+    },
+    "REXCESS_Cluster": {
+      "f_coh_purity": 0.024934459209577483,
+      "f_wind_decohered": 0.9750655407904225,
+      "N_eff_streams": 40.105140905397846,
+      "S_renyi2_nats": 3.691504528224955
+    },
+    "CLASH_Massive_Cluster": {
+      "f_coh_purity": 0.004870815983986726,
+      "f_wind_decohered": 0.9951291840160132,
+      "N_eff_streams": 205.30440962820106,
+      "S_renyi2_nats": 5.3244938027430795
+    },
+    "Neutron_Star_Surface": {
+      "f_coh_purity": 1.058876571584162e-09,
+      "f_wind_decohered": 0.9999999989411235,
+      "N_eff_streams": 944397134.506359,
+      "S_renyi2_nats": 20.66605732897615
+    },
+    "Black_Hole_Horizon": {
+      "f_coh_purity": 1.2530321809196308e-10,
+      "f_wind_decohered": 0.9999999998746968,
+      "N_eff_streams": 7980641002.1016035,
+      "S_renyi2_nats": 22.800284571260057
+    }
+  },
+  "coherence_cell_holographic_audit": {
+    "lamD_0.10pc": {
+      "lam_d_pc": 0.1,
+      "T_milgrom_K": 4.866016227294275e-31,
+      "E_cell_J": 1.0564699624876367e+36,
+      "E_cell_Msun_c2": 5.911486534777156e-12,
+      "S_cell_over_kB": 1.5725349920656964e+89,
+      "S_BH_cell_over_kB": 1.1450677610821691e+101,
+      "holographic_ratio_S_over_SBH": 1.3733117336039055e-12,
+      "obeys_bekenstein_holographic_bound": true
+    },
+    "lamD_0.45pc": {
+      "lam_d_pc": 0.45,
+      "T_milgrom_K": 4.866016227294275e-31,
+      "E_cell_J": 9.627082533168585e+37,
+      "E_cell_Msun_c2": 5.386842104815681e-10,
+      "S_cell_over_kB": 1.4329725115198654e+91,
+      "S_BH_cell_over_kB": 2.3187622161913924e+102,
+      "holographic_ratio_S_over_SBH": 6.179902801217573e-12,
+      "obeys_bekenstein_holographic_bound": true
+    },
+    "lamD_1.00pc": {
+      "lam_d_pc": 1.0,
+      "T_milgrom_K": 4.866016227294275e-31,
+      "E_cell_J": 1.0564699624876364e+39,
+      "E_cell_Msun_c2": 5.911486534777155e-09,
+      "S_cell_over_kB": 1.5725349920656962e+92,
+      "S_BH_cell_over_kB": 1.145067761082169e+103,
+      "holographic_ratio_S_over_SBH": 1.3733117336039054e-11,
+      "obeys_bekenstein_holographic_bound": true
+    }
+  },
+  "pure_vs_mixed_collision_summary": {
+    "pure_state_purity": 1.0,
+    "mixed_state_purity": 0.02,
+    "overlap_peak_density_pure": 0.8479100588536147,
+    "overlap_peak_density_mixed": 0.560066771318229,
+    "overlap_interference_spike_ratio": 1.5139445906742315,
+    "ballistic_L1_distortion_pure": 0.2645863448643176,
+    "ballistic_L1_distortion_mixed": 0.0026854111458128093,
+    "mixed_stream_transmission_frac": 0.8532655217292904
+  },
+  "atomic_dirac_pade_poles": {
+    "Law1_BondLength_m1": {
+      "m": 1.0,
+      "Z0": 193.79816843793984
+    },
+    "Law1b_Hardness_m1": {
+      "m": 1.0,
+      "Z0": 193.79816843793984
+    },
+    "Law2_Ionization_m2": {
+      "m": 2.0,
+      "Z0": 137.035999084
+    },
+    "Law3_SpinOrbit_m3.5": {
+      "m": 3.5,
+      "Z0": 103.589478354154
+    }
+  }
+}
