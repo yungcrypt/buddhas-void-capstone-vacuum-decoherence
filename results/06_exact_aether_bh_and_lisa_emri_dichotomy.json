@@ -69,23 +69,23 @@
         "detectable_by_LISA_LCDM": false,
         "detectable_by_LISA_CoArising": false
       },
-      "ClusterBCG_1e5Msun_EMRI": {
+      "GroupCluster_1e6Msun_EMRI_4yr": {
         "host_type": "Cluster_BCG_Wind_Condensed",
-        "M_bh_Msun": 100000.0,
-        "M_host_Msun": 300000000000000.0,
-        "v_esc_host_kms": 2863.5606047599977,
-        "r_spike_pc": 1.9178411012373857,
-        "rho_spike_10RS_over_rho_max": 3.139241239735877e+22,
-        "wind_barrier_force_over_BH_grav_at_10RS": 5.378846768898109e-94,
-        "M_spike_inside_1400RS_Msun_LCDM": 6.442415365839057,
-        "M_spike_inside_1400RS_Msun_CoArising": 6.120294597547104,
-        "LISA_1yr_dephasing_rad_LCDM": 3466.827112878673,
-        "LISA_1yr_dephasing_rad_CoArising": 3290.890203995863,
+        "M_bh_Msun": 1000000.0,
+        "M_host_Msun": 100000000000000.0,
+        "v_esc_host_kms": 2092.881822813483,
+        "r_spike_pc": 6.815521016114182,
+        "rho_spike_10RS_over_rho_max": 6.257013105566193e+20,
+        "wind_barrier_force_over_BH_grav_at_10RS": 3.408157668151706e-87,
+        "M_spike_inside_1400RS_Msun_LCDM": 128.40770841474918,
+        "M_spike_inside_1400RS_Msun_CoArising": 121.98732299401172,
+        "LISA_1yr_dephasing_rad_LCDM": 20.23614710790571,
+        "LISA_1yr_dephasing_rad_CoArising": 19.22432358772494,
         "LISA_1yr_dephasing_rad_PureMOND": 0.0,
         "detectable_by_LISA_LCDM": true,
         "detectable_by_LISA_CoArising": true
       },
-      "ClusterBCG_1e6Msun_EMRI": {
+      "Cluster_1e6Msun_EMRI_1yr": {
         "host_type": "Cluster_BCG_Wind_Condensed",
         "M_bh_Msun": 1000000.0,
         "M_host_Msun": 300000000000000.0,
@@ -119,9 +119,9 @@
       }
     },
     "three_way_experimental_split": {
-      "LCDM": "Gondolo-Silk spikes & LISA EMRI dephasing (>10^2-10^4 rad) in BOTH spiral/dwarf AND cluster BCG hosts",
-      "Pure_MOND": "ZERO dark-matter spikes & ZERO EMRI dephasing in BOTH spiral/dwarf AND cluster hosts",
-      "Co_Arising_Vacuum_Decoherence": "ZERO dark-matter spike & ZERO EMRI dephasing in spiral/dwarf hosts (Sgr A*, dwarf IMBHs, M_host < 5e13 M_sun), transitioning sharply to FULL Gondolo-Silk Wind spikes & detectable LISA EMRI dephasing in massive cluster BCGs (M_host >= 1e14 M_sun) \u2014 ZERO new parameters!"
+      "LCDM": "Gondolo-Silk spikes & LISA EMRI dephasing in BOTH spiral/dwarf (2,625-4,046 rad) AND group/cluster hosts (20.2 rad / 4 yr)",
+      "Pure_MOND": "ZERO dark-matter spikes & ZERO EMRI dephasing in BOTH spiral/dwarf AND group/cluster hosts",
+      "Co_Arising_Vacuum_Decoherence": "NULL PREDICTION in spiral/dwarf hosts: 0.00 rad LISA EMRI dephasing (10^4-10^5 M_sun) & 0.0 M_sun inside Sgr A* S2 (1,400 R_S), contrasting with condensed Wind spikes above the M_host ~ 5e13-1e14 M_sun cliff: 19.2 rad (4-yr LISA, 10^6 M_sun in 10^14 M_sun group/cluster) and 1.57e7 M_sun inside 1,400 R_S around Virgo BCG M87* \u2014 ZERO new parameters!"
     }
   }
 }

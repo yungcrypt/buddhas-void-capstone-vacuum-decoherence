@@ -219,12 +219,12 @@ class TestPaper9Capstone(unittest.TestCase):
         # Sgr A*: 0 M_sun inside 1400 R_S vs > 500 M_sun in LCDM
         self.assertEqual(sys_d["MilkyWay_SgrA_4p3e6Msun"]["M_spike_inside_1400RS_Msun_CoArising"], 0.0)
         self.assertGreater(sys_d["MilkyWay_SgrA_4p3e6Msun"]["M_spike_inside_1400RS_Msun_LCDM"], 500.0)
-        # Cluster BCG EMRI: > 3000 rad in Co-Arising vs 0 rad in Pure MOND, with saturated barrier << 1e-50!
-        bcg = sys_d["ClusterBCG_1e5Msun_EMRI"]
-        self.assertGreater(bcg["LISA_1yr_dephasing_rad_CoArising"], 3000.0)
-        self.assertEqual(bcg["LISA_1yr_dephasing_rad_PureMOND"], 0.0)
-        self.assertLess(bcg["wind_barrier_force_over_BH_grav_at_10RS"], 1e-50)
-        # M87* in Virgo hosts full condensed Wind spike
+        # Realistic 10^6 M_sun BH in 10^14 M_sun massive group/cluster (4-yr LISA): > 15 rad vs 0 rad in Pure MOND
+        grp = sys_d["GroupCluster_1e6Msun_EMRI_4yr"]
+        self.assertGreater(grp["LISA_1yr_dephasing_rad_CoArising"], 15.0)
+        self.assertEqual(grp["LISA_1yr_dephasing_rad_PureMOND"], 0.0)
+        self.assertLess(grp["wind_barrier_force_over_BH_grav_at_10RS"], 1e-50)
+        # M87* in Virgo hosts full condensed Wind spike (1.57e7 M_sun inside 1,400 R_S)
         self.assertGreater(sys_d["Virgo_M87_6p5e9Msun"]["M_spike_inside_1400RS_Msun_CoArising"], 1e7)
 
 

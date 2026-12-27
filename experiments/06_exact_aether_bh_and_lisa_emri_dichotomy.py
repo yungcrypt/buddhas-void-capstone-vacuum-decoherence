@@ -28,11 +28,13 @@ Co-Arising Vacuum Decoherence:
       - Milky Way / Spiral SMBH (Sgr A* 4.3e6 M_sun & 10^5 M_sun spiral EMRI in 10^12 M_sun host):
           Wind expelled from spiral core (<20 kpc, Exp 87) -> ZERO DM spike ->
           ZERO S2-star DM precession & Delta_Phi_DM = 0.0 rad (vs. LCDM ~ 10^2-10^3 rad)!
-      - Massive Cluster BCG (10^5-10^6 M_sun LISA EMRI & M87* 6.5e9 M_sun in 3e14-4e14 M_sun cluster):
+      - Massive Group / Cluster Hosts (realistic 10^6 M_sun BH in 10^14-3e14 M_sun group/cluster
+        core & M87* 6.5e9 M_sun in 4e14 M_sun Virgo cluster):
           Wind condenses (94.8-98.8% of CDM, Exp 87) AND 3-body repulsion saturates cleanly
           (nabla Phi_rep -> 0 for rho >> 2000 rho_crit), preserving a FULL gamma_sp = 7/3
-          Gondolo-Silk Wind spike right down to 2 R_S -> MASSIVE LISA EMRI dephasing
-          Delta_Phi_GW ~ 10^2 - 10^4 rad!
+          Gondolo-Silk Wind spike right down to 2 R_S -> detectable LISA EMRI dephasing
+          (1.1-1.2 rad in 1 yr, 19.2 rad over LISA's 4-yr mission for 10^6 M_sun) and a full
+          1.57e7 M_sun Wind spike inside 1,400 R_S around M87*!
 
     Three-way experimental split (LISA + GRAVITY/VLTI):
       * LCDM:         Spikes & EMRI dephasing in BOTH spiral/dwarf AND cluster hosts.
@@ -282,13 +284,13 @@ def part2_host_halo_smbh_spike_and_lisa_emri_dichotomy() -> dict:
         "MilkyWay_SgrA_4p3e6Msun": compute_emri_and_spike(
             "SgrA", 4.3e6, 1.0e12, 10.0, 10.0, 8.0, 1.0, wind_condensed=False
         ),
-        # 4. Virgo-class Massive Cluster BCG LISA EMRI (10^5 M_sun satellite/SMBH + 10 M_sun at 12 R_S in 3e14 M_sun cluster)
-        "ClusterBCG_1e5Msun_EMRI": compute_emri_and_spike(
-            "Cluster_EMRI_1e5", 1.0e5, 3.0e14, 4.5, 10.0, 12.0, 1.0, wind_condensed=True
+        # 4. Realistic Massive Group / Cluster-Core 10^6 M_sun LISA EMRI (4-yr mission, 10^14 M_sun host)
+        "GroupCluster_1e6Msun_EMRI_4yr": compute_emri_and_spike(
+            "Group_EMRI_1e6_4yr", 1.0e6, 1.0e14, 5.0, 10.0, 8.0, 4.0, wind_condensed=True
         ),
-        # 5. Virgo-class Massive Cluster BCG SMBH EMRI (10^6 M_sun BH + 10 M_sun at 8 R_S in 3e14 M_sun cluster)
-        "ClusterBCG_1e6Msun_EMRI": compute_emri_and_spike(
-            "Cluster_EMRI_1e6", 1.0e6, 3.0e14, 4.5, 10.0, 8.0, 1.0, wind_condensed=True
+        # 5. Virgo-class Massive Cluster 10^6 M_sun LISA EMRI (1-yr mission, 3e14 M_sun host)
+        "Cluster_1e6Msun_EMRI_1yr": compute_emri_and_spike(
+            "Cluster_EMRI_1e6_1yr", 1.0e6, 3.0e14, 4.5, 10.0, 8.0, 1.0, wind_condensed=True
         ),
         # 6. M87* in Virgo Cluster (6.5e9 M_sun in 4e14 M_sun cluster — PTA/VLTI regime)
         "Virgo_M87_6p5e9Msun": compute_emri_and_spike(
@@ -299,12 +301,12 @@ def part2_host_halo_smbh_spike_and_lisa_emri_dichotomy() -> dict:
     return {
         "host_halo_emri_spike_dichotomy": systems,
         "three_way_experimental_split": {
-            "LCDM": "Gondolo-Silk spikes & LISA EMRI dephasing (>10^2-10^4 rad) in BOTH spiral/dwarf AND cluster BCG hosts",
-            "Pure_MOND": "ZERO dark-matter spikes & ZERO EMRI dephasing in BOTH spiral/dwarf AND cluster hosts",
+            "LCDM": "Gondolo-Silk spikes & LISA EMRI dephasing in BOTH spiral/dwarf (2,625-4,046 rad) AND group/cluster hosts (20.2 rad / 4 yr)",
+            "Pure_MOND": "ZERO dark-matter spikes & ZERO EMRI dephasing in BOTH spiral/dwarf AND group/cluster hosts",
             "Co_Arising_Vacuum_Decoherence": (
-                "ZERO dark-matter spike & ZERO EMRI dephasing in spiral/dwarf hosts (Sgr A*, dwarf IMBHs, M_host < 5e13 M_sun), "
-                "transitioning sharply to FULL Gondolo-Silk Wind spikes & detectable LISA EMRI dephasing in massive cluster BCGs "
-                "(M_host >= 1e14 M_sun) — ZERO new parameters!"
+                "NULL PREDICTION in spiral/dwarf hosts: 0.00 rad LISA EMRI dephasing (10^4-10^5 M_sun) & 0.0 M_sun inside Sgr A* S2 (1,400 R_S), "
+                "contrasting with condensed Wind spikes above the M_host ~ 5e13-1e14 M_sun cliff: 19.2 rad (4-yr LISA, 10^6 M_sun in 10^14 M_sun group/cluster) "
+                "and 1.57e7 M_sun inside 1,400 R_S around Virgo BCG M87* — ZERO new parameters!"
             ),
         },
     }
